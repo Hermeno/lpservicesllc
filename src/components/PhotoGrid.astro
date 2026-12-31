@@ -1,0 +1,151 @@
+---
+import { getImage, Image } from 'astro:assets'
+import type { Photo } from '../data/gallery'
+
+interface Props {
+  photos: Photo[]
+}
+
+const photos = await Promise.all(
+  Astro.props.photos.map(async (photo) => ({
+    ...photo,
+    full: await getImage({ src: photo.src, width: 1800 }),
+  })),
+)
+---
+
+<ul class="photo-grid">
+  {
+    photos.map(({ src, alt, caption, category, full }) => (
+      <li data-category={category}>
+        <a href={full.src}>
+          <Image src={src} alt={alt} width={560} height={575} />
+          <span class="caption">{caption}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<dialog class="lightbox dark" aria-label="Photo" closedby="any">
+  <img src="" alt="" />
+  <p></p>
+  <form method="dialog">
+    <button type="button" data-step="-1">Previous</button>
+    <button type="button" data-step="1">Next</button>
+    <button>Close</button>
+  </form>
+</dialog>
+
+<script>
+  const grid = document.querySelector('.photo-grid')!
+  const lightbox = document.querySelector<HTMLDialogElement>('.lightbox')!
+  const picture = lightbox.querySelector('img')!
+  const caption = lightbox.querySelector('p')!
+  let current: HTMLAnchorElement
+
+  function show(link: HTMLAnchorElement) {
+    current = link
+    picture.src = link.href
+    picture.alt = link.querySelector('img')!.alt
+    caption.textContent = link.textContent
+  }
+
+  function step(offset: number) {
+    const links = [...grid.querySelectorAll<HTMLAnchorElement>('li:not([hidden]) a')]
+    show(links.at((links.indexOf(current) + offset) % links.length)!)
+  }
+
+  grid.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest('a')
+    if (!link) return
+    event.preventDefault()
+    show(link)
+    lightbox.showModal()
+  })
+
+  lightbox.addEventListener('click', (event) => {
+    const { step: offset } = (event.target as HTMLElement).dataset
+    if (offset) step(Number(offset))
+  })
+
+  lightbox.addEventListener('keydown', ({ key }) => {
+    if (key === 'ArrowLeft') step(-1)
+    if (key === 'ArrowRight') step(1)
+  })
+</script>
+
+<style>
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 20px;
+  }
+
+  a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+
+  a img {
+    width: 100%;
+    aspect-ratio: 373 / 383;
+    object-fit: cover;
+    transition: scale 0.4s;
+  }
+
+  a:hover img {
+    scale: 1.03;
+  }
+
+  .caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 10px 20px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.875rem;
+  }
+
+  .lightbox {
+    max-width: min(1200px, 100vw - 24px);
+    margin: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .lightbox::backdrop {
+    background: rgb(0 0 0 / 0.8);
+  }
+
+  .lightbox img {
+    max-height: calc(100vh - 120px);
+    margin-inline: auto;
+  }
+
+  .lightbox p,
+  .lightbox form {
+    display: inline-flex;
+    gap: 26px;
+    padding: 16px 20px;
+    font-size: 0.9375rem;
+  }
+
+  .lightbox form {
+    float: right;
+  }
+
+  .lightbox button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .lightbox button:hover {
+    color: var(--yellow);
+  }
+</style>

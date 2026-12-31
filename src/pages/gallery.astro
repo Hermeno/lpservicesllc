@@ -1,0 +1,73 @@
+---
+import banner from '../assets/photos/green-dining-room-white-wainscoting.jpg'
+import CallToAction from '../components/CallToAction.astro'
+import Hero from '../components/Hero.astro'
+import PhotoGrid from '../components/PhotoGrid.astro'
+import { categories, photos } from '../data/gallery'
+import Page from '../layouts/Page.astro'
+---
+
+<Page
+  title="House Painting Gallery"
+  description="Painted living rooms, kitchens, front doors, porches, and full exteriors. Browse the gallery for color ideas before you ask for an estimate."
+>
+  <Hero
+    photo={banner}
+    alt="Dining room with deep green walls and white wainscoting"
+    eyebrow="Gallery"
+    title="Fresh paint, room by room"
+  />
+
+  <section class="section container">
+    <h2 class="visually-hidden">Photos</h2>
+    <fieldset class="filter">
+      <legend class="visually-hidden">Show photos of</legend>
+      {
+        ['All', ...categories].map((category) => (
+          <label>
+            <input class="visually-hidden" type="radio" name="category" value={category} checked={category === 'All'} />
+            {category}
+          </label>
+        ))
+      }
+    </fieldset>
+    <PhotoGrid photos={photos} />
+  </section>
+
+  <CallToAction />
+</Page>
+
+<script>
+  const photos = document.querySelectorAll<HTMLElement>('.photo-grid li')
+
+  document.querySelector('.filter')!.addEventListener('change', (event) => {
+    const { value } = event.target as HTMLInputElement
+    for (const photo of photos) photo.hidden = value !== 'All' && photo.dataset.category !== value
+  })
+</script>
+
+<style>
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 34px;
+    margin-bottom: 40px;
+    padding: 0;
+    border: 0;
+  }
+
+  label {
+    padding-block: 6px;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+  }
+
+  label:has(:checked) {
+    border-color: var(--yellow);
+  }
+
+  label:has(:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+</style>
