@@ -2,7 +2,7 @@
 
 Site da Luciano Painting Services LLC, empresa de pintura nos Estados Unidos.
 
-Feito em [Astro](https://astro.build): cada peça do desenho é um componente, usado em todas as páginas, e o resultado é HTML puro, rápido de abrir e fácil de o Google ler.
+Feito em [Astro](https://astro.build): cada parte do desenho é um componente em `src/components/`, e o resultado é HTML puro, rápido de abrir e fácil de o Google ler.
 
 ## Rodar no computador
 
@@ -19,6 +19,8 @@ npm run build   # gera o site final em dist/
 | O quê | Onde |
 | --- | --- |
 | Telefone, e-mail e redes sociais | `src/data/site.ts` |
+| Textos de cada página | `src/pages/` |
+| Etapas do trabalho e perguntas comuns | `src/components/Steps.astro` e `Questions.astro` |
 | Serviços: nomes, textos e fotos | `src/data/services.ts` |
 | Galeria: fotos, legendas e seções | `src/data/gallery.ts` |
 | Ficheiros das fotos | `src/assets/photos/` |
@@ -35,4 +37,4 @@ O telefone e o e-mail só se escrevem uma vez: o cabeçalho, o rodapé, o formul
 
 ## Publicação
 
-Fica na Render como site estático: `npm ci && npm run build`, pasta `dist`.
+Fica na Render como site estático: `npm ci && npm run build`, pasta `dist`. Depois de cada push é preciso usar o *Manual Deploy*, porque o deploy automático não está a disparar.
