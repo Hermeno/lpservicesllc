@@ -1,5 +1,8 @@
 import sharp from 'sharp'
 
+// Otherwise every size of a large photo stays in memory, more than a small server has.
+sharp.cache(false)
+
 // A photo is a folder with one file per width: /assets/photos/gray-painted-deck-1200x800/720.webp
 // Its full size is part of the name, so a page can save the space before the photo arrives.
 const WIDTHS = [480, 720, 1080, 1440, 1920]
