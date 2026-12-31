@@ -61,6 +61,12 @@ const { photo, alt, eyebrow, title, tall } = Astro.props
     translate: -50% -50%;
   }
 
+  /* On wide screens, crop the lawn and not the roof. */
+  .tall .photo {
+    top: 0;
+    translate: -50%;
+  }
+
   /* Dark enough for white text to stay readable over any photo, even a white wall. */
   .photo img {
     width: 100%;
