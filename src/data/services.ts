@@ -16,8 +16,8 @@ export const services = [
     photo: painter,
     alt: 'Painter in a cap rolling a wall next to a door frame',
     includes: [
-      'Floors and furniture covered',
-      'Holes and cracks filled and sanded',
+      'Bedrooms, living areas, and hallways',
+      'Ceilings and closets',
       'Stains sealed before painting',
       'Touch-ups and cleanup at the end',
     ],
@@ -27,14 +27,14 @@ export const services = [
     name: 'Exterior painting',
     scope: 'Siding, stucco, brick',
     description:
-      'Sun, rain, and old paint all work against a new coat. We wash the house, scrape what is loose, prime the bare spots, and caulk the gaps. The color goes on when the weather is right for it.',
+      "Sun, rain, and old paint all work against a new coat. We wash the house, scrape off the loose paint, prime the bare spots, and caulk the gaps. Then we paint when the weather's right.",
     photo: farmhouse,
     alt: 'Two-story home with light blue board and batten siding and white trim',
     includes: [
-      'House washed and left to dry',
-      'Loose paint scraped and sanded',
-      'Bare wood primed, gaps caulked',
-      'Siding, soffits, fascia, and shutters',
+      'Siding, stucco, and brick',
+      'Soffits, fascia, and shutters',
+      'Porches and garage doors',
+      'Window and door trim',
     ],
   },
   {
@@ -46,9 +46,9 @@ export const services = [
     photo: kitchen,
     alt: 'White kitchen cabinets with a light blue island',
     includes: [
-      'Doors and drawers taken off and labeled',
-      'Surfaces degreased, sanded, and primed',
-      'Hard enamel finish',
+      'Kitchens, bathrooms, and built-ins',
+      'Doors, drawer fronts, and cabinet boxes',
+      'Doors labeled so they go back where they were',
       'Hardware put back or swapped out',
     ],
   },
@@ -87,14 +87,14 @@ export const services = [
     name: 'Drywall repair',
     scope: 'Holes, cracks, water stains',
     description:
-      'Paint will not hide a bad wall. We patch the holes, retape cracked seams, and match the texture so the repair disappears once it is painted.',
+      "Paint won't hide a bad wall. We patch the holes, retape cracked seams, and match the texture so the repair blends in once it's painted.",
     photo: trowel,
     alt: 'Hands loading joint compound onto a trowel beside a white wall',
     includes: [
       'Dents, nail pops, and holes',
-      'Cracked seams retaped',
+      'Cracks over doors and windows',
       'Water stains sealed',
-      'Wall and ceiling texture matched',
+      'Smooth and textured surfaces',
     ],
   },
   {
@@ -106,7 +106,7 @@ export const services = [
     photo: office,
     alt: 'Open office floor with freshly painted white walls and columns',
     includes: [
-      'Evening and weekend work by arrangement',
+      'Evening and weekend work available',
       'Rentals repainted between tenants',
       'Low-odor paint for occupied spaces',
       'Hallways and common areas',

@@ -19,7 +19,7 @@ const fields = [
   <div class="aside dark">
     <Heading>Free Estimate</Heading>
     <p class="text">
-      Tell us what you want painted. We will come by, take a look, and give you a price in writing.
+      Tell us what you want painted. We'll come by, take a look, and give you a price in writing.
     </p>
     <address>
       <a href={site.phoneLink}><Phone aria-hidden="true" />{site.phone}</a>
@@ -64,7 +64,7 @@ const fields = [
     event.preventDefault()
     const message = [...new FormData(form)].map(([field, value]) => `${field}: ${value}`).join('\n')
     location.href = `${form.action}?subject=Estimate%20request&body=${encodeURIComponent(message)}`
-    status.textContent = 'Your email app should open with the request ready to send. If it does not, please call us.'
+    status.textContent = "Your email app should open with the request ready to send. If it doesn't, please call us."
   })
 </script>
 
