@@ -28,7 +28,7 @@ const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeStyle: 's
             <dt>Telefone</dt>
             <dd><a href={phoneLink(phone)}>{phone}</a></dd>
             {email && <dt>E-mail</dt>}
-            {email && <dd><a href={`mailto:${email}`}>{email}</a></dd>}
+            {email && <dd><a href={`mailto:${encodeURIComponent(email)}`}>{email}</a></dd>}
             <dt>ZIP code</dt>
             <dd>{zip}</dd>
             {details && <dt>O que pediu</dt>}

@@ -2,6 +2,9 @@ import { defineMiddleware } from 'astro:middleware'
 import { isSignedIn } from './admin/auth'
 import { content } from './data/content'
 
+/** A long request for an estimate takes about 10 KB. Only the owner sends more, and a huge form can stop a small server. */
+const VISITOR_LIMIT = 100 * 1024
+
 export const onRequest = defineMiddleware(async ({ cookies, isPrerendered, locals, redirect, request, routePattern }, next) => {
   if (isPrerendered) return next()
 
@@ -9,11 +12,16 @@ export const onRequest = defineMiddleware(async ({ cookies, isPrerendered, local
   locals.content ??= content()
 
   const isPanel = routePattern.startsWith('/admin')
-  if (isPanel && routePattern !== '/admin/login' && !isSignedIn(cookies)) {
+  const isOwner = isPanel && isSignedIn(cookies)
+
+  if (isPanel && !isOwner && routePattern !== '/admin/login') {
     return request.method === 'GET'
       ? redirect('/admin/login/')
       : new Response('Sua sessão terminou. Entre de novo em outra aba e depois clique em Salvar aqui.', { status: 401 })
   }
+
+  const size = Number(request.headers.get('content-length') ?? (request.body ? Infinity : 0))
+  if (!isOwner && size > VISITOR_LIMIT) return new Response(null, { status: 413 })
 
   const response = await next()
   response.headers.set('X-Content-Type-Options', 'nosniff')

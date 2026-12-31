@@ -128,8 +128,12 @@ test('a request for an estimate reaches the panel', async () => {
   assert.doesNotMatch(requests, /A robot/)
 })
 
-test('forms on other sites and endless attempts are refused', async () => {
+test('forms that are huge or on other sites, and endless attempts, are refused', async () => {
   assert.equal((await ask('/request/', { origin: 'https://example.com' }, form({}))).status, 403)
+
+  for (const path of ['/request/', '/admin/login/']) {
+    assert.equal((await send(path, form({ name: 'x'.repeat(200 * 1024) }))).status, 413)
+  }
 
   const guess = () => ask('/admin/login/', { 'cf-connecting-ip': '203.0.113.9' }, form({ password: 'guess' }))
   const answers = await Promise.all(Array.from({ length: 11 }, async () => (await guess()).text()))
