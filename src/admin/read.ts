@@ -7,7 +7,7 @@ export class InvalidForm extends Error {}
 const PATTERNS: Partial<Record<NonNullable<Field['type']>, RegExp>> = {
   tel: /^\(\d{3}\) \d{3}-\d{4}$/,
   email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
-  url: /^https:\/\/\S+$/,
+  url: /^https:\/\/[\w-]+(\.[\w-]+)+(\/\S*)?$/,
   photo: /^\/(assets\/photos|uploads)\/[\w-]+-\d+x\d+$/,
   range: /^\d{1,3}(\.\d+)?$/,
   state: /^[A-Z]{2}$/,
@@ -16,11 +16,16 @@ const PATTERNS: Partial<Record<NonNullable<Field['type']>, RegExp>> = {
 /** The owner may write these any way they like; the site keeps them in one. */
 const FORMATS: Partial<Record<NonNullable<Field['type']>, (value: string) => string>> = {
   tel: (phone) => phone.replace(/\D/g, '').replace(/^1?(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3'),
-  url: (link) => link && link.replace(/^(https?:\/\/)?/, 'https://'),
+  url: (link) => link && link.replace(/^(https?:\/\/)?/i, 'https://'),
   state: (state) => state.toUpperCase(),
 }
 
-const slugify = (name: string) => name.toLowerCase().replace(/[^a-z\d]+/g, '-').replace(/^-|-$/g, '')
+/** “Interior painting” → interior-painting, or interior-painting-2 when another service already has it. */
+function newSlug(name: string, taken: string[]) {
+  let slug = name.toLowerCase().replace(/[^a-z\d]+/g, '-').replace(/^-|-$/g, '')
+  while (taken.includes(slug)) slug += '-2'
+  return slug
+}
 
 function clean({ type = 'text' }: Field, entry: FormDataEntryValue) {
   const value = String(entry).replaceAll('\r\n', '\n').trim()
@@ -52,7 +57,7 @@ export function read<S extends Section>(section: S, form: FormData, { draft = fa
     const count = form.getAll(`${group}.items.${Object.keys(list.fields)[0]}`).length
     if (list.max && count > list.max) throw new InvalidForm(`O máximo são ${list.max}.`)
     const items = Array.from({ length: count }, (_, i) => valuesOf(`${group}.items`, list.fields, i))
-    for (const item of items) if ('slug' in item) item.slug ||= slugify(item.name)
+    for (const item of items) if ('slug' in item) item.slug ||= newSlug(item.name, items.map(({ slug }) => slug))
     return [group, { ...values, items }]
   })
 

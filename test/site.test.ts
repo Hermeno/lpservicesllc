@@ -102,9 +102,11 @@ test('a form with something wrong is refused and changes nothing', async () => {
 })
 
 test('a new service gets its own address', async () => {
-  const added = { ...services.list.items[0], slug: '', name: 'Wallpaper removal' }
-  await send('/admin/services/', pageForm({ ...services, list: { items: [...services.list.items, added] } }), owner)
+  const [first] = services.list.items
+  const items = [...services.list.items, { ...first, slug: '', name: 'Wallpaper removal' }, { ...first, slug: '' }]
+  await send('/admin/services/', pageForm({ ...services, list: { items } }), owner)
   assert.match(await text('/contact/?service=wallpaper-removal'), /<option selected[^>]*>Wallpaper removal/)
+  assert.match(await text('/services/'), /id="interior-painting-2"/)
 })
 
 test('a photo is served in every width, and other files are refused', async () => {

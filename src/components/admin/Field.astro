@@ -38,6 +38,7 @@ const services = Astro.locals.content.services.list.items
       {type === 'textarea' && <textarea {...input} rows="2" set:text={value} />}
       {type === 'service' && (
         <select {...input}>
+          {!services.some(({ slug }) => slug === value) && <option value="" />}
           {services.map(({ slug, name }) => (
             <option value={slug} selected={slug === value}>
               {name}
