@@ -1,0 +1,25 @@
+---
+import banner from '../assets/photos/brush-on-paint-can.jpg'
+import Estimate from '../components/Estimate.astro'
+import Hero from '../components/Hero.astro'
+import Questions from '../components/Questions.astro'
+import Page from '../layouts/Page.astro'
+---
+
+<Page
+  title="Free Painting Estimate"
+  description="Ask for a free painting estimate. Tell us about the rooms, siding, cabinets, or deck you want painted and get a price in writing."
+>
+  <Hero
+    photo={banner}
+    alt="Paintbrush with yellow bristles resting on an open can of paint"
+    eyebrow="Contact"
+    title="Get your free painting estimate"
+  />
+
+  <div class="section">
+    <Estimate />
+  </div>
+
+  <Questions />
+</Page>

@@ -1,0 +1,187 @@
+---
+import House from '../assets/drawings/house.svg'
+import Email from '../assets/icons/email.svg'
+import Phone from '../assets/icons/phone.svg'
+import { services } from '../data/services'
+import { site } from '../data/site'
+import Button from './Button.astro'
+import Heading from './Heading.astro'
+
+const fields = [
+  { name: 'Name', type: 'text', autocomplete: 'name', required: true },
+  { name: 'Phone', type: 'tel', autocomplete: 'tel', required: true },
+  { name: 'Email', type: 'email', autocomplete: 'email', required: false },
+  { name: 'ZIP code', type: 'text', autocomplete: 'postal-code', required: true, inputmode: 'numeric' },
+] as const
+---
+
+<section id="estimate" class="estimate container">
+  <div class="aside dark">
+    <Heading>Free Estimate</Heading>
+    <p class="text">
+      Tell us what you want painted. We will come by, take a look, and give you a price in writing.
+    </p>
+    <address>
+      <a href={site.phoneLink}><Phone aria-hidden="true" />{site.phone}</a>
+      <a href={`mailto:${site.email}`}><Email aria-hidden="true" />{site.email}</a>
+    </address>
+    <House class="drawing" aria-hidden="true" />
+  </div>
+
+  <form action={`mailto:${site.email}`} method="post" enctype="text/plain">
+    {
+      fields.map(({ name, required, ...input }) => (
+        <label>
+          {required ? name : `${name} (optional)`}
+          <input name={name} required={required} {...input} />
+        </label>
+      ))
+    }
+    <label class="wide">
+      What needs painting?
+      <select name="Service">
+        {services.map(({ slug, name }) => <option data-slug={slug}>{name}</option>)}
+        <option>Something else</option>
+      </select>
+    </label>
+    <label class="wide">
+      Tell us about the job (optional)
+      <textarea name="Details" rows="4" placeholder="Rooms, colors, timing, anything we should know"></textarea>
+    </label>
+    <div class="wide"><Button>Send request</Button></div>
+    <p class="wide text" role="status"></p>
+  </form>
+</section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#estimate form')!
+  const status = form.querySelector('[role=status]')!
+  const requested = new URLSearchParams(location.search).get('service')
+
+  form.querySelector<HTMLOptionElement>(`[data-slug="${CSS.escape(requested ?? '')}"]`)?.setAttribute('selected', '')
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const message = [...new FormData(form)].map(([field, value]) => `${field}: ${value}`).join('\n')
+    location.href = `${form.action}?subject=Estimate%20request&body=${encodeURIComponent(message)}`
+    status.textContent = 'Your email app should open with the request ready to send. If it does not, please call us.'
+  })
+</script>
+
+<style>
+  .estimate {
+    display: grid;
+    grid-template-columns: 393px 1fr;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+
+  .aside {
+    position: relative;
+    padding: 70px 40px 60px 60px;
+  }
+
+  .drawing {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 260px;
+    color: #7a7a7a;
+  }
+
+  .aside p {
+    margin-block: 26px 40px;
+  }
+
+  address {
+    display: grid;
+    gap: 14px;
+    font-style: normal;
+  }
+
+  address a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  address :global(svg) {
+    width: 16px;
+    color: var(--yellow);
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 20px;
+    padding: 60px;
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 0.9375rem;
+  }
+
+  input,
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 0 18px;
+    border: 1px solid #8c8c8c;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+  }
+
+  input,
+  select {
+    height: 56px;
+  }
+
+  select {
+    padding-right: 40px;
+    background: url('../assets/icons/chevron.svg') right 18px center / 12px no-repeat;
+    appearance: none;
+  }
+
+  textarea {
+    padding-block: 14px;
+    resize: vertical;
+  }
+
+  :is(input, select, textarea):focus {
+    border-color: var(--ink);
+    outline: 1px solid var(--ink);
+    outline-offset: 0;
+  }
+
+  form p:empty {
+    display: none;
+  }
+
+  @media (max-width: 999px) {
+    .estimate {
+      grid-template-columns: 1fr;
+    }
+
+    .drawing {
+      display: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .aside,
+    form {
+      padding: 50px 22px 40px;
+    }
+
+    form {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
