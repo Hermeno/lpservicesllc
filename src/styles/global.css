@@ -97,10 +97,11 @@ textarea {
   }
 }
 
+/* Plain white, so iPhones too old for light-dark() still get readable text. */
 .dark {
   color-scheme: dark;
   background: var(--ink);
-  color: var(--text);
+  color: #fff;
 }
 
 .visually-hidden {
