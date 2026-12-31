@@ -1,0 +1,101 @@
+---
+import { Image } from 'astro:assets'
+import Heading from './Heading.astro'
+
+interface Props {
+  photo: ImageMetadata
+  alt: string
+  heading: string
+  statement: string
+}
+
+const { photo, alt, heading, statement } = Astro.props
+---
+
+<section class="story container">
+  <div class="photo">
+    <Image src={photo} alt={alt} width={470} height={605} />
+  </div>
+
+  <div>
+    <Heading>{heading}</Heading>
+    <p class="statement">{statement}</p>
+    <p class="text"><slot /></p>
+    <slot name="action" />
+  </div>
+</section>
+
+<style>
+  .story {
+    display: grid;
+    grid-template-columns: 470px 1fr;
+    align-items: center;
+    gap: 120px;
+    padding-block: 132px 107px;
+  }
+
+  .photo {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .photo::before,
+  .photo::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+  }
+
+  .photo::before {
+    top: 18%;
+    left: -112px;
+    width: 77%;
+    aspect-ratio: 1;
+    border: 10px solid var(--line);
+  }
+
+  .photo::after {
+    right: -50px;
+    bottom: -76px;
+    width: 252px;
+    aspect-ratio: 1;
+    background: url('../assets/plus-pattern.svg') 0 0 / 21px;
+  }
+
+  .statement {
+    margin-block: 62px 33px;
+    padding-left: 25px;
+    border-left: 3px solid var(--yellow);
+    font-weight: 600;
+  }
+
+  .text {
+    margin-bottom: 60px;
+  }
+
+  @media (max-width: 1300px) {
+    .photo::before {
+      left: -20px;
+    }
+  }
+
+  @media (max-width: 999px) {
+    .story {
+      grid-template-columns: minmax(0, 470px);
+      gap: 130px;
+      padding-block: 90px 80px;
+    }
+
+    .photo::after {
+      right: -10px;
+    }
+
+    .statement {
+      margin-block: 34px 26px;
+    }
+
+    .text {
+      margin-bottom: 40px;
+    }
+  }
+</style>

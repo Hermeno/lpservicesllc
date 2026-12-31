@@ -1,0 +1,59 @@
+---
+// Positions are percentages of the photo itself, so they change together with it.
+const spots = [
+  { label: 'Siding', service: 'exterior-painting', x: 77, y: 29 },
+  { label: 'Window trim', service: 'trim-and-doors', x: 74.6, y: 50 },
+  { label: 'Front door', service: 'trim-and-doors', x: 51.7, y: 56 },
+  { label: 'Fence', service: 'decks-and-fences', x: 90.5, y: 70 },
+]
+---
+
+{
+  spots.map(({ label, service, x, y }) => (
+    <a class="spot" href={`/services/#${service}`} style={{ left: `${x}%`, top: `${y}%` }}>
+      <span class="label dark">{label}</span>
+    </a>
+  ))
+}
+
+<style>
+  .spot {
+    position: absolute;
+    width: 34px;
+    aspect-ratio: 1;
+    border: 12px solid var(--yellow);
+    border-radius: 50%;
+    background: var(--ink);
+    outline: 1px solid rgb(255 255 255 / 0.4);
+    outline-offset: 7px;
+    translate: -50% -50%;
+  }
+
+  .spot:focus-visible {
+    outline: 2px solid #fff;
+  }
+
+  .label {
+    position: absolute;
+    top: 50%;
+    right: 100%;
+    margin-right: 30px;
+    padding: 9px 18px;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    translate: 0 -50%;
+    transition: opacity 0.2s;
+  }
+
+  .spot:is(:hover, :focus-visible) .label {
+    opacity: 1;
+  }
+
+  @media (max-width: 999px) {
+    .spot {
+      display: none;
+    }
+  }
+</style>

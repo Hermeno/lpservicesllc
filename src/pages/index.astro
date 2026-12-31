@@ -1,0 +1,83 @@
+---
+import GalleryRing from '../assets/icons/gallery-ring.svg'
+import house from '../assets/photos/craftsman-house-navy-siding.jpg'
+import crew from '../assets/photos/painters-taping-ceiling-line.jpg'
+import Button from '../components/Button.astro'
+import Hero from '../components/Hero.astro'
+import Hotspots from '../components/Hotspots.astro'
+import ServiceCards from '../components/ServiceCards.astro'
+import ServiceGrid from '../components/ServiceGrid.astro'
+import Story from '../components/Story.astro'
+import Page from '../layouts/Page.astro'
+---
+
+<Page
+  title="House Painting, Inside and Out"
+  description="Interior, exterior, and cabinet painting with careful prep, sharp lines, and a clean house at the end of the day. Ask Luciano Painting Services for a free estimate."
+>
+  <Hero
+    photo={house}
+    alt="Craftsman home with navy shingle siding, white trim, and a stone front porch"
+    eyebrow="Interior & exterior"
+    title="House painting, inside and out"
+    tall
+  >
+    <Hotspots slot="spots" />
+    <p class="lead">
+      We patch, sand, and prime before we open the color. You get sharp lines, even coverage, and a
+      clean house at the end of every day.
+    </p>
+    <div class="actions">
+      <Button href="#estimate">Free estimate</Button>
+      <a class="gallery-link" href="/gallery/"><GalleryRing class="ring" aria-hidden="true" />View gallery</a>
+    </div>
+  </Hero>
+
+  <ServiceCards />
+
+  <Story
+    photo={crew}
+    alt="Two painters on a stepladder taping the ceiling line before painting a room"
+    heading="Prep Comes First"
+    statement="Luciano Painting Services LLC paints homes and small businesses, inside and out."
+  >
+    Most of a paint job happens before the first coat. We move and cover the furniture, fill the
+    holes, sand the rough spots, and caulk the gaps. That is what keeps the lines sharp and the
+    finish looking good years from now. It takes longer, and it shows.
+    <Button slot="action" href="/about/" outlined>About us</Button>
+  </Story>
+
+  <section class="paper section">
+    <ServiceGrid />
+  </section>
+</Page>
+
+<style>
+  .lead {
+    max-width: 465px;
+    margin-block: 68px 45px;
+    line-height: 26px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px 40px;
+  }
+
+  .gallery-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9375rem;
+  }
+
+  .gallery-link:hover {
+    color: var(--yellow);
+  }
+
+  .ring {
+    width: 106px;
+  }
+</style>

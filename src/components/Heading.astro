@@ -1,0 +1,35 @@
+---
+import Mark from '../assets/icons/heading-mark.svg'
+---
+
+<h2 class="heading">
+  <Mark class="mark" aria-hidden="true" />
+  <slot />
+</h2>
+
+<style>
+  .heading {
+    position: relative;
+    font-size: clamp(2.125rem, 1.6rem + 2vw, 3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .mark {
+    position: absolute;
+    top: -28px;
+    left: -55px;
+    width: 54px;
+  }
+
+  @media (max-width: 1300px) {
+    .heading {
+      padding-left: 46px;
+    }
+
+    .mark {
+      left: 0;
+    }
+  }
+</style>
