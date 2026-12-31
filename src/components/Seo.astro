@@ -25,7 +25,7 @@ const business = {
   telephone: `+1 ${contacts.phone}`,
   email: contacts.email || undefined,
   address: contacts.city
-    ? { '@type': 'PostalAddress', addressLocality: contacts.city, addressRegion: contacts.state, addressCountry: 'US' }
+    ? { '@type': 'PostalAddress', addressLocality: contacts.city, addressRegion: contacts.state || undefined, addressCountry: 'US' }
     : undefined,
 }
 ---

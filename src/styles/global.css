@@ -52,6 +52,12 @@ p {
   text-wrap: pretty;
 }
 
+/* Keeps the line breaks the owner writes. */
+p,
+dd {
+  white-space: pre-line;
+}
+
 ul,
 ol {
   padding: 0;

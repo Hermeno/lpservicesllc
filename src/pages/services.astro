@@ -19,7 +19,7 @@ const { hero, list, google } = Astro.locals.content.services
           <div>
             <p class="text">{description}</p>
             <ul class="text">
-              {includes.split('\n').map((item) => (
+              {includes.split(/\s*\n\s*/).map((item) => (
                 <li>{item}</li>
               ))}
             </ul>
