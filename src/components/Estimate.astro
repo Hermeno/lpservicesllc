@@ -28,7 +28,7 @@ const fields = [
     <House class="drawing" aria-hidden="true" />
   </div>
 
-  <form action={`mailto:${site.email}`} method="post" enctype="text/plain">
+  <form data-email={site.email}>
     {
       fields.map(({ name, required, ...input }) => (
         <label>
@@ -63,7 +63,7 @@ const fields = [
   form.addEventListener('submit', (event) => {
     event.preventDefault()
     const message = [...new FormData(form)].map(([field, value]) => `${field}: ${value}`).join('\n')
-    location.href = `${form.action}?subject=Estimate%20request&body=${encodeURIComponent(message)}`
+    location.href = `mailto:${form.dataset.email}?subject=Estimate%20request&body=${encodeURIComponent(message)}`
     status.textContent = "Your email app should open with the request ready to send. If it doesn't, please call us."
   })
 </script>

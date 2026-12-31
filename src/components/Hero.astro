@@ -15,7 +15,8 @@ const { photo, alt, eyebrow, title, tall } = Astro.props
 <section class:list={['hero', { tall }]}>
   <div class="backdrop">
     <div class="photo" style={{ '--ratio': photo.width / photo.height }}>
-      <Image src={photo} alt={alt} layout="full-width" priority />
+      {/* Phones show a slice of a much wider photo; the dark filter hides the lower quality. */}
+      <Image src={photo} alt={alt} layout="full-width" sizes="(max-width: 740px) 140vw, 100vw" quality={50} priority />
       <slot name="spots" />
     </div>
   </div>

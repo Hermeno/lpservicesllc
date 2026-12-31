@@ -19,7 +19,7 @@ const photos = await Promise.all(
     photos.map(({ src, alt, caption, category, full }) => (
       <li data-category={category}>
         <a href={full.src}>
-          <Image src={src} alt={alt} width={560} height={575} />
+          <Image src={src} alt={alt} width={460} height={472} />
           <span class="caption">{caption}</span>
         </a>
       </li>
