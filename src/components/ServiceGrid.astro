@@ -16,11 +16,7 @@ import Heading from './Heading.astro'
       <article class="cell">
         <h3>{name}</h3>
         <p>{scope}</p>
-        <ArrowLink href={`/contact/?service=${slug}`}>
-          <span>
-            Get a price<span class="visually-hidden"> for {name.toLowerCase()}</span>
-          </span>
-        </ArrowLink>
+        <ArrowLink href={`/contact/?service=${slug}`} context={`for ${name.toLowerCase()}`}>Get a price</ArrowLink>
       </article>
     ))
   }

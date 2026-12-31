@@ -30,11 +30,7 @@ const cards = [
       <article class="card dark">
         <h2>{name}</h2>
         <p class="text">{text}</p>
-        <ArrowLink href={`/services/#${slug}`}>
-          <span>
-            Read more<span class="visually-hidden"> about {name.toLowerCase()}</span>
-          </span>
-        </ArrowLink>
+        <ArrowLink href={`/services/#${slug}`} context={`about ${name.toLowerCase()}`}>Read more</ArrowLink>
         <Drawing class="drawing" aria-hidden="true" />
       </article>
     ))

@@ -1,5 +1,4 @@
 ---
-import { services } from '../data/services'
 import { site } from '../data/site'
 
 interface Props {
@@ -20,17 +19,8 @@ const business = {
   url: Astro.site,
   logo: new URL('/icon.png', Astro.site),
   image: shareImage,
-  telephone: site.phone,
+  telephone: `+1 ${site.phone}`,
   email: site.email,
-  makesOffer: services.map(({ slug, name, description }) => ({
-    '@type': 'Offer',
-    itemOffered: {
-      '@type': 'Service',
-      name,
-      description,
-      url: new URL(`/services/#${slug}`, Astro.site),
-    },
-  })),
 }
 ---
 

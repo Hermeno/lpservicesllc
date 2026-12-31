@@ -3,11 +3,16 @@ import Arrow from '../assets/icons/arrow.svg'
 
 interface Props {
   href: string
+  /** Read aloud after the text, so repeated links do not all sound the same. */
+  context?: string
 }
+
+const { href, context } = Astro.props
 ---
 
-<a class="arrow-link" href={Astro.props.href}>
+<a class="arrow-link" href={href}>
   <slot />
+  {context && <span class="visually-hidden">{context}</span>}
   <Arrow class="arrow" aria-hidden="true" />
 </a>
 
