@@ -1,0 +1,28 @@
+---
+import Button from './Button.astro'
+---
+
+<section class="dark">
+  <div class="container">
+    <h2>Have a room, a house, or a fence in mind?</h2>
+    <Button href="/contact/">Free estimate</Button>
+  </div>
+</section>
+
+<style>
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding-block: 70px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  h2 {
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+</style>

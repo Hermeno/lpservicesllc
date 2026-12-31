@@ -1,0 +1,65 @@
+---
+import Heading from './Heading.astro'
+
+const steps = [
+  {
+    name: 'Walk-through',
+    text: 'We look at the job together, talk about color and finish, and put the price in writing.',
+  },
+  {
+    name: 'Prep',
+    text: 'Furniture moved and covered, floors protected, holes filled, rough spots sanded, gaps caulked.',
+  },
+  {
+    name: 'Paint',
+    text: 'Primer where the surface needs it, then finish coats, with time to dry between them.',
+  },
+  {
+    name: 'Final look',
+    text: 'You walk the job with us in good light. We touch up anything you spot, then clean up and go.',
+  },
+]
+---
+
+<section class="paper section">
+  <div class="steps container">
+    <Heading>How a Job Goes</Heading>
+    <dl>
+      {
+        steps.map(({ name, text }) => (
+          <div>
+            <dt>{name}</dt>
+            <dd class="text">{text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: 470px 1fr;
+    gap: 50px 120px;
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 6px 20px;
+    padding-block: 28px;
+    border-top: 1px solid var(--line);
+  }
+
+  dt {
+    font-size: 1.25rem;
+  }
+
+  @media (max-width: 999px) {
+    .steps,
+    dl div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

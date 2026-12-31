@@ -1,0 +1,18 @@
+---
+import house from '../assets/photos/craftsman-house-navy-siding.jpg'
+import Button from '../components/Button.astro'
+import Hero from '../components/Hero.astro'
+import Page from '../layouts/Page.astro'
+---
+
+<Page title="Page Not Found" description="The page you were looking for is not here.">
+  <Hero photo={house} alt="" eyebrow="Page not found" title="This page got painted over" tall>
+    <p class="back"><Button href="/">Back to home</Button></p>
+  </Hero>
+</Page>
+
+<style>
+  .back {
+    margin-top: 60px;
+  }
+</style>
