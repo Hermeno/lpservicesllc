@@ -158,6 +158,12 @@ textarea.input {
   color: #fff;
 }
 
+/* The page being shown, in any menu. The margin makes room for the line, so nothing moves. */
+[aria-current] {
+  margin-bottom: -2px;
+  border-bottom: 2px solid var(--yellow);
+}
+
 /* One of several choices, around its radio button. */
 .tab {
   padding-block: 6px;
