@@ -1,0 +1,30 @@
+---
+import Arrow from '../assets/icons/arrow.svg'
+
+interface Props {
+  href: string
+}
+---
+
+<a class="arrow-link" href={Astro.props.href}>
+  <slot />
+  <Arrow class="arrow" aria-hidden="true" />
+</a>
+
+<style>
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-size: 0.9375rem;
+  }
+
+  .arrow {
+    width: 31px;
+    transition: translate 0.2s;
+  }
+
+  .arrow-link:hover .arrow {
+    translate: 6px;
+  }
+</style>

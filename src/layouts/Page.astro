@@ -1,0 +1,44 @@
+---
+import { Font } from 'astro:assets'
+import Footer from '../components/Footer.astro'
+import Header from '../components/Header.astro'
+import Seo from '../components/Seo.astro'
+import '../styles/global.css'
+
+interface Props {
+  title: string
+  description: string
+}
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1a1a" />
+    <Seo {...Astro.props} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon.png" />
+    <Font cssVariable="--font-manrope" preload />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    z-index: 2;
+    padding: 12px 20px;
+    background: var(--yellow);
+  }
+
+  .skip-link:not(:focus) {
+    clip-path: inset(50%);
+  }
+</style>

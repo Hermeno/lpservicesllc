@@ -1,0 +1,91 @@
+---
+import { services } from '../data/services'
+import { site } from '../data/site'
+import Logo from './Logo.astro'
+---
+
+<footer class="dark">
+  <div class="container columns">
+    <Logo />
+
+    <nav aria-label="Services">
+      <h2>Services</h2>
+      <ul>
+        {
+          services.map(({ slug, name }) => (
+            <li>
+              <a href={`/services/#${slug}`}>{name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about/">About us</a></li>
+        <li><a href="/gallery/">Gallery</a></li>
+        <li><a href="/contact/">Free estimate</a></li>
+      </ul>
+    </nav>
+
+    <address>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href={site.phoneLink}>{site.phone}</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.facebook}>Facebook</a></li>
+        <li><a href={site.instagram}>Instagram</a></li>
+      </ul>
+    </address>
+  </div>
+
+  <p class="container legal">© {site.legalName}. All rights reserved.</p>
+</footer>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 50px 20px;
+    padding-block: 90px 70px;
+  }
+
+  .columns > :global(.logo) {
+    justify-items: start;
+    align-content: start;
+    width: auto;
+    height: auto;
+  }
+
+  h2 {
+    margin-bottom: 18px;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  li,
+  .legal {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  li a {
+    display: inline-block;
+    padding-block: 5px;
+  }
+
+  li a:hover {
+    color: var(--yellow);
+  }
+
+  .legal {
+    padding-block: 26px;
+    border-top: 1px solid var(--line);
+  }
+</style>
