@@ -1,33 +1,40 @@
 import { createHmac, timingSafeEqual } from 'node:crypto'
 import type { AstroCookies } from 'astro'
-import { ADMIN_HASH } from 'astro:env/server'
+import { ADMIN_USERS } from 'astro:env/server'
 import { readSetting, writeSetting } from '../data/database'
 import { hash, matches } from './password'
 
 const COOKIE = 'panel'
 const MONTH = 30 * 24 * 60 * 60
 
-/** The password chosen in the panel counts until ADMIN_HASH changes on the server, which is how a lost one is replaced. */
-function currentHash() {
-  const chosen = readSetting<{ hash: string; replaces?: string }>('password')
-  return chosen && chosen.replaces === ADMIN_HASH ? chosen.hash : ADMIN_HASH
+/** ADMIN_USERS is a list of name=hash with commas between them. Whoever is not in it cannot enter. */
+const firstHash = (user: string) =>
+  ADMIN_USERS?.split(',')
+    .map((entry) => entry.split('='))
+    .find(([name]) => name === user)?.[1]
+
+/** A password chosen in the panel counts until that user's hash changes on the server, which is how a lost one is replaced. */
+function currentHash(user: string) {
+  const first = firstHash(user)
+  const chosen = readSetting<{ hash: string; replaces: string }>(`password ${user}`)
+  return chosen && chosen.replaces === first ? chosen.hash : first
 }
 
-export async function isPassword(password: string) {
-  const current = currentHash()
+export async function isPassword(user: string, password: string) {
+  const current = currentHash(user)
   return current !== undefined && matches(password, current)
 }
 
-export async function setPassword(password: string) {
-  writeSetting('password', { hash: await hash(password), replaces: ADMIN_HASH })
+export async function setPassword(user: string, password: string) {
+  writeSetting(`password ${user}`, { hash: await hash(password), replaces: firstHash(user) })
 }
 
-/** Signed with the password hash, so a new password also closes every open session. */
-const sign = (expires: string, key: string) => createHmac('sha256', key).update(expires).digest()
+/** Signed with the user's password hash, so a new password also closes every session that user has open. */
+const sign = (session: string, key: string) => createHmac('sha256', key).update(session).digest()
 
-export function signIn(cookies: AstroCookies, { protocol }: URL) {
-  const expires = String(Date.now() + MONTH * 1000)
-  cookies.set(COOKIE, `${expires}.${sign(expires, currentHash()!).toString('hex')}`, {
+export function signIn(cookies: AstroCookies, { protocol }: URL, user: string) {
+  const session = `${user}.${Date.now() + MONTH * 1000}`
+  cookies.set(COOKIE, `${session}.${sign(session, currentHash(user)!).toString('hex')}`, {
     path: '/admin',
     maxAge: MONTH,
     httpOnly: true,
@@ -40,12 +47,12 @@ export function signOut(cookies: AstroCookies) {
   cookies.delete(COOKIE, { path: '/admin' })
 }
 
-export function isSignedIn(cookies: AstroCookies) {
-  const key = currentHash()
-  const [expires, signature = ''] = cookies.get(COOKIE)?.value.split('.') ?? []
-  if (!key || !expires || Number(expires) < Date.now()) return false
+export function signedInUser(cookies: AstroCookies) {
+  const [user = '', expires, signature = ''] = cookies.get(COOKIE)?.value.split('.') ?? []
+  const key = currentHash(user)
+  if (!key || !(Number(expires) > Date.now())) return undefined
 
   const given = Buffer.from(signature, 'hex')
-  const expected = sign(expires, key)
-  return given.length === expected.length && timingSafeEqual(given, expected)
+  const expected = sign(`${user}.${expires}`, key)
+  return given.length === expected.length && timingSafeEqual(given, expected) ? user : undefined
 }

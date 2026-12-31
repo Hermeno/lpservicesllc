@@ -7,17 +7,20 @@ import { tooMany } from '../../data/limit'
 import Document from '../../layouts/Document.astro'
 
 const { photo } = Astro.locals.content.home.hero
+let user = ''
 let error = ''
 
 if (Astro.request.method === 'POST') {
-  const password = String((await Astro.request.formData()).get('password'))
+  const form = await Astro.request.formData()
+  // Phones start with a capital letter and leave a space at the end.
+  user = String(form.get('user') ?? '').trim().toLowerCase()
   if (tooMany('login', 10, Astro)) {
     error = 'Muitas tentativas. Espere 15 minutos e tente de novo.'
-  } else if (await isPassword(password)) {
-    signIn(Astro.cookies, Astro.url)
+  } else if (await isPassword(user, String(form.get('password')))) {
+    signIn(Astro.cookies, Astro.url, user)
     return Astro.redirect('/admin/', 303)
   } else {
-    error = 'Senha errada.'
+    error = 'Usuário ou senha errados.'
   }
 }
 ---
@@ -33,8 +36,12 @@ if (Astro.request.method === 'POST') {
     <Hero photo={photo} alt="" eyebrow="Painel" title="Cuide do seu site" tall>
       <form method="post">
         <label>
+          Usuário
+          <input class="input" name="user" value={user} autocomplete="username" autocapitalize="none" required autofocus />
+        </label>
+        <label>
           Senha
-          <input class="input" type="password" name="password" autocomplete="current-password" required autofocus />
+          <input class="input" type="password" name="password" autocomplete="current-password" required />
         </label>
         <Button>Entrar</Button>
         <p role="alert">{error}</p>
@@ -68,8 +75,11 @@ if (Astro.request.method === 'POST') {
     margin-top: 60px;
   }
 
+  label {
+    flex: 1 1 240px;
+  }
+
   .input {
-    width: 300px;
     height: 60px;
     border-color: #fff;
   }

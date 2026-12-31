@@ -17,7 +17,7 @@ export default defineConfig({
   integrations: [sitemap({ filter: (page) => !page.includes('/admin/') })],
   env: {
     schema: {
-      ADMIN_HASH: envField.string({ context: 'server', access: 'secret', optional: true }),
+      ADMIN_USERS: envField.string({ context: 'server', access: 'secret', optional: true }),
       DATA_DIR: envField.string({ context: 'server', access: 'secret', default: 'data' }),
     },
   },

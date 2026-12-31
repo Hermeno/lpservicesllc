@@ -10,12 +10,12 @@ Precisa do Node 24.
 
 ```sh
 npm install
-npm run password   # cria uma senha para o painel e o ADMIN_HASH dela
-npm run dev        # site em http://localhost:4321, painel em http://localhost:4321/admin/
-npm test           # monta o site e o usa como visitante e como dono
+npm run users maria joao   # cria uma senha para cada nome e a linha ADMIN_USERS
+npm run dev                # site em http://localhost:4321, painel em http://localhost:4321/admin/
+npm test                   # monta o site e o usa como visitante e como dono
 ```
 
-A linha `ADMIN_HASH=…` vai para um arquivo `.env` na raiz. A senha não fica guardada em lugar nenhum: anote.
+A linha `ADMIN_USERS=…` vai para um arquivo `.env` na raiz. As senhas não ficam guardadas em lugar nenhum: anote.
 
 ## Onde está cada coisa
 
@@ -32,9 +32,13 @@ A linha `ADMIN_HASH=…` vai para um arquivo `.env` na raiz. A senha não fica g
 
 Um texto novo que o dono possa mudar precisa de duas linhas: o texto em `src/data/original/` e o campo em `src/admin/forms.ts`. O TypeScript acusa se faltar uma delas.
 
-## Senha do painel
+## Usuários do painel
 
-O dono troca a senha no próprio painel. Se a perder, `npm run password` cria outra: com o `ADMIN_HASH` novo no servidor, a antiga deixa de valer.
+Cada pessoa entra com o seu usuário e troca a própria senha no painel. Quem entra está em `ADMIN_USERS`, no servidor: `maria=…,joao=…`.
+
+- **Senha perdida:** `npm run users maria` cria outra. Troque só o `maria=…` pelo novo, e a senha antiga deixa de valer.
+- **Mais uma pessoa:** crie do mesmo jeito e junte no fim, depois de uma vírgula.
+- **Tirar alguém:** apague o nome dessa pessoa.
 
 ## Publicação
 
@@ -42,7 +46,7 @@ Fica na Render como servidor: `npm ci && npm run build` para montar, `npm start`
 
 | Variável | Para quê |
 | --- | --- |
-| `ADMIN_HASH` | Abre o painel. Sem ela ninguém entra. |
+| `ADMIN_USERS` | Quem entra no painel. Sem ela ninguém entra. |
 | `DATA_DIR` | Pasta do disco onde fica o `site.db`, por exemplo `/var/data`. |
 
 **Sem disco, o que o dono mudar se perde.** No plano grátis o servidor desliga quando fica parado e volta com os textos do Git; o painel avisa enquanto for assim.

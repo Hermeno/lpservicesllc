@@ -12,7 +12,7 @@ import services from '../src/data/original/services.json' with { type: 'json' }
 
 const PORT = '4399'
 const ADDRESS = `127.0.0.1:${PORT}`
-const PASSWORD = 'a password for the test'
+const PASSWORDS: Record<string, string> = { owner: 'a password for the test', helper: 'the password of someone else' }
 
 const data = mkdtempSync(join(tmpdir(), 'site-'))
 let server: ChildProcess
@@ -46,14 +46,16 @@ function pageForm(groups: Record<string, object>) {
   return body
 }
 
-async function signIn(password = PASSWORD) {
-  const response = await send('/admin/login/', form({ password }))
+async function signIn(user = 'owner', password = PASSWORDS[user]) {
+  const response = await send('/admin/login/', form({ user, password }))
   return response.headers.get('set-cookie')?.split(';')[0] ?? ''
 }
 
 before(async () => {
+  const users = Object.entries(PASSWORDS).map(async ([user, password]) => `${user}=${await hash(password)}`)
+  const ADMIN_USERS = (await Promise.all(users)).join(',')
   server = spawn(process.execPath, ['dist/server/entry.mjs'], {
-    env: { ...process.env, HOST: '127.0.0.1', PORT, DATA_DIR: data, ADMIN_HASH: await hash(PASSWORD) },
+    env: { ...process.env, HOST: '127.0.0.1', PORT, DATA_DIR: data, ADMIN_USERS },
     stdio: ['ignore', 'ignore', 'inherit'],
   })
   for (let i = 0; i < 100 && !(await page('/').catch(() => undefined)); i++) await new Promise((done) => setTimeout(done, 100))
@@ -69,10 +71,12 @@ test('the panel is closed to visitors', async () => {
   for (const path of ['/admin/home/', '/admin/requests/', '/%61dmin/requests/', '/admin/password/']) {
     assert.equal((await page(path)).headers.get('location'), '/admin/login/', path)
   }
-  assert.equal((await page('/admin/home/', 'panel=9999999999999.00')).status, 302)
+  assert.equal((await page('/admin/home/', 'panel=owner.9999999999999.00')).status, 302)
   assert.equal((await send('/admin/business/', pageForm(business))).status, 401)
   assert.equal((await send('/admin/photo/', form({}))).status, 401)
-  assert.equal(await signIn('wrong password'), '')
+  assert.equal((await page('/admin/home/', owner.replace('owner', 'helper'))).status, 302)
+  assert.equal(await signIn('owner', PASSWORDS.helper), '')
+  assert.equal(await signIn('stranger', PASSWORDS.owner), '')
 })
 
 test('what the owner saves shows on the site', async () => {
@@ -137,16 +141,18 @@ test('forms that are huge or on other sites, and endless attempts, are refused',
     assert.equal((await send(path, form({ name: 'x'.repeat(200 * 1024) }))).status, 413)
   }
 
-  const guess = () => ask('/admin/login/', { 'cf-connecting-ip': '203.0.113.9' }, form({ password: 'guess' }))
+  const guess = () => ask('/admin/login/', { 'cf-connecting-ip': '203.0.113.9' }, form({ user: 'owner', password: 'guess' }))
   const answers = await Promise.all(Array.from({ length: 11 }, async () => (await guess()).text()))
   assert.equal(answers.filter((answer) => answer.includes('Muitas tentativas')).length, 1)
 })
 
-test('a new password closes the other sessions', async () => {
-  const other = await signIn()
+test('a new password closes the other sessions of that user only', async () => {
+  const other = await signIn(' Owner ', PASSWORDS.owner)
+  const helper = await signIn('helper')
   const next = 'another password'
-  await send('/admin/password/', form({ current: PASSWORD, next, again: next }), owner)
+  await send('/admin/password/', form({ current: PASSWORDS.owner, next, again: next }), owner)
   assert.equal((await page('/admin/home/', other)).status, 302)
+  assert.equal((await page('/admin/home/', helper)).status, 200)
   assert.equal(await signIn(), '')
-  assert.equal((await page('/admin/home/', await signIn(next))).status, 200)
+  assert.equal((await page('/admin/home/', await signIn('owner', next))).status, 200)
 })
