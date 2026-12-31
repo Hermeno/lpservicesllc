@@ -53,7 +53,7 @@ async function signIn(user = 'owner', password = PASSWORDS[user]) {
 
 before(async () => {
   const users = Object.entries(PASSWORDS).map(async ([user, password]) => `${user}=${await hash(password)}`)
-  const ADMIN_USERS = (await Promise.all(users)).join(',')
+  const ADMIN_USERS = (await Promise.all(users)).join(', ')
   server = spawn(process.execPath, ['dist/server/entry.mjs'], {
     env: { ...process.env, HOST: '127.0.0.1', PORT, DATA_DIR: data, ADMIN_USERS },
     stdio: ['ignore', 'ignore', 'inherit'],

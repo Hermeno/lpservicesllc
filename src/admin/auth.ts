@@ -10,7 +10,7 @@ const MONTH = 30 * 24 * 60 * 60
 /** ADMIN_USERS is a list of name=hash with commas between them. Whoever is not in it cannot enter. */
 const firstHash = (user: string) =>
   ADMIN_USERS?.split(',')
-    .map((entry) => entry.split('='))
+    .map((entry) => entry.trim().split('='))
     .find(([name]) => name === user)?.[1]
 
 /** A password chosen in the panel counts until that user's hash changes on the server, which is how a lost one is replaced. */
