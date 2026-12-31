@@ -8,6 +8,8 @@ export default defineConfig({
   trailingSlash: 'always',
   output: 'server',
   adapter: node({ mode: 'standalone' }),
+  // Render receives https and hands every request over as http.
+  security: { allowedDomains: [{ protocol: 'https' }] },
   // Browsers keep everything under /assets/ for a year.
   build: { assets: 'assets', concurrency: 4 },
   integrations: [sitemap()],

@@ -13,6 +13,11 @@ export function db() {
   database.exec(`
     pragma journal_mode = wal;
     create table if not exists setting (name text primary key, value text not null) strict;
+    create table if not exists request (
+      id integer primary key, at integer not null, seen integer not null default 0,
+      name text not null, phone text not null, email text not null, zip text not null,
+      service text not null, details text not null
+    ) strict;
   `)
   return database
 }

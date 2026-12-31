@@ -2,18 +2,20 @@
 import House from '../assets/drawings/house.svg'
 import Email from '../assets/icons/email.svg'
 import Phone from '../assets/icons/phone.svg'
+import { LIMITS } from '../data/requests'
 import { phoneLink } from '../data/site'
 import Button from './Button.astro'
 import Heading from './Heading.astro'
 
 const { business, contact, services } = Astro.locals.content
 const { phone, email } = business.contacts
+const { searchParams } = Astro.url
 
 const fields = [
-  { name: 'Name', type: 'text', autocomplete: 'name', required: true },
-  { name: 'Phone', type: 'tel', autocomplete: 'tel', required: true },
-  { name: 'Email', type: 'email', autocomplete: 'email', required: false },
-  { name: 'ZIP code', type: 'text', autocomplete: 'postal-code', required: true, inputmode: 'numeric' },
+  { label: 'Name', name: 'name', type: 'text', autocomplete: 'name', required: true },
+  { label: 'Phone', name: 'phone', type: 'tel', autocomplete: 'tel', required: true },
+  { label: 'Email (optional)', name: 'email', type: 'email', autocomplete: 'email' },
+  { label: 'ZIP code', name: 'zip', type: 'text', autocomplete: 'postal-code', required: true, inputmode: 'numeric' },
 ] as const
 ---
 
@@ -28,45 +30,47 @@ const fields = [
     <House class="drawing" aria-hidden="true" />
   </div>
 
-  <form data-email={email}>
-    {
-      fields.map(({ name, required, ...input }) => (
-        <label>
-          {required ? name : `${name} (optional)`}
-          <input class="input" name={name} required={required} {...input} />
+  {
+    searchParams.has('sent') ? (
+      <div class="sent" role="status">
+        <h3>Thanks, we got your request.</h3>
+        <p class="text">We'll call you to set up a time to see the job.</p>
+      </div>
+    ) : (
+      <form method="post" action="/request/">
+        {fields.map(({ label, name, ...input }) => (
+          <label>
+            {label}
+            <input class="input" name={name} maxlength={LIMITS[name]} {...input} />
+          </label>
+        ))}
+        <label class="wide">
+          What needs painting?
+          <select class="input" name="service">
+            {services.list.items.map(({ slug, name }) => (
+              <option selected={slug === searchParams.get('service')}>{name}</option>
+            ))}
+            <option>Something else</option>
+          </select>
         </label>
-      ))
-    }
-    <label class="wide">
-      What needs painting?
-      <select class="input" name="Service">
-        {services.list.items.map(({ slug, name }) => <option data-slug={slug}>{name}</option>)}
-        <option>Something else</option>
-      </select>
-    </label>
-    <label class="wide">
-      Tell us about the job (optional)
-      <textarea class="input" name="Details" rows="4" placeholder="Rooms, colors, timing, anything we should know"></textarea>
-    </label>
-    <div class="wide"><Button>Send request</Button></div>
-    <p class="wide text" role="status"></p>
-  </form>
+        <label class="wide">
+          Tell us about the job (optional)
+          <textarea
+            class="input"
+            name="details"
+            rows="4"
+            maxlength={LIMITS.details}
+            placeholder="Rooms, colors, timing, anything we should know"
+          />
+        </label>
+        <input class="visually-hidden" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="wide">
+          <Button>Send request</Button>
+        </div>
+      </form>
+    )
+  }
 </section>
-
-<script>
-  const form = document.querySelector<HTMLFormElement>('#estimate form')!
-  const status = form.querySelector('[role=status]')!
-  const requested = new URLSearchParams(location.search).get('service')
-
-  form.querySelector<HTMLOptionElement>(`[data-slug="${CSS.escape(requested ?? '')}"]`)?.setAttribute('selected', '')
-
-  form.addEventListener('submit', (event) => {
-    event.preventDefault()
-    const message = [...new FormData(form)].map(([field, value]) => `${field}: ${value}`).join('\n')
-    location.href = `mailto:${form.dataset.email}?subject=Estimate%20request&body=${encodeURIComponent(message)}`
-    status.textContent = "Your email app should open with the request ready to send. If it doesn't, please call us."
-  })
-</script>
 
 <style>
   .estimate {
@@ -120,8 +124,13 @@ const fields = [
     grid-column: 1 / -1;
   }
 
-  form p:empty {
-    display: none;
+  .sent {
+    padding: 60px;
+  }
+
+  h3 {
+    margin-bottom: 12px;
+    font-size: 1.25rem;
   }
 
   @media (max-width: 999px) {
@@ -136,6 +145,7 @@ const fields = [
 
   @media (max-width: 740px) {
     .aside,
+    .sent,
     form {
       padding: 50px 22px 40px;
     }
