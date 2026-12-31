@@ -3,7 +3,7 @@ import sharp from 'sharp'
 import { db } from './database'
 import { PHOTO_TYPES, resize, widthsOf } from './photos'
 
-const LARGEST = 2560
+const LARGEST = 1920
 const DAY = 24 * 60 * 60 * 1000
 
 /** Returns the address of the photo, or nothing when the file is not a photo this site can show. */

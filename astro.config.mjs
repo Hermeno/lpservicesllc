@@ -1,6 +1,6 @@
 import node from '@astrojs/node'
 import sitemap from '@astrojs/sitemap'
-import { defineConfig, envField, fontProviders } from 'astro/config'
+import { defineConfig, envField, fontProviders, passthroughImageService } from 'astro/config'
 
 export default defineConfig({
   // Canonical links, the sitemap and robots.txt all follow this address.
@@ -12,6 +12,8 @@ export default defineConfig({
   security: { allowedDomains: [{ protocol: 'https' }] },
   // Browsers keep everything under /assets/ for a year.
   build: { assets: 'assets', concurrency: 4 },
+  // Photos are resized once, in src/data/photos.ts. Without this, anyone could keep the server busy asking for more sizes.
+  image: { service: passthroughImageService() },
   integrations: [sitemap({ filter: (page) => !page.includes('/admin/') })],
   env: {
     schema: {

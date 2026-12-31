@@ -22,11 +22,8 @@ async function post(url: string, body: FormData) {
 
 /* Photos */
 
-async function sendPhoto(file: File, field: Element) {
-  const body = new FormData()
-  body.set('photo', file)
-  field.querySelector<HTMLInputElement>('[type=hidden]')!.value = await post('/admin/photo/', body)
-
+function showPhoto(field: Element, photo: string, file: File) {
+  field.querySelector<HTMLInputElement>('[type=hidden]')!.value = photo
   field.querySelector('label')!.firstChild!.textContent = 'Trocar a foto'
   const thumbnail = field.closest('details')?.querySelector('summary img')
   for (const image of [field.querySelector('img'), thumbnail]) {
@@ -41,10 +38,13 @@ form.addEventListener('change', async ({ target }) => {
   target.value = ''
 
   try {
-    for (const file of files) {
-      say('Enviando a foto…')
+    for (const [i, file] of files.entries()) {
+      say(files.length > 1 ? `Enviando a foto ${i + 1} de ${files.length}…` : 'Enviando a foto…')
+      const body = new FormData()
+      body.set('photo', file)
+      const photo = await post('/admin/photo/', body)
       const field = target.closest('.photo') ?? addItem(target.closest('.list')!).querySelector('.photo')!
-      await sendPhoto(file, field)
+      showPhoto(field, photo, file)
       changed()
     }
   } catch (error) {

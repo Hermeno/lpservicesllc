@@ -22,6 +22,7 @@ export function fileOf(photo: string, widest = Infinity) {
   return `${photo}/${widthsOf(photo).findLast((width) => width <= widest)}.webp`
 }
 
+/** Effort 2 takes a third less time than the usual 4, for files only 4% larger. */
 export function resize(image: string | Buffer, width: number) {
-  return sharp(image).autoOrient().resize(width).webp({ quality: 60 }).toBuffer()
+  return sharp(image).autoOrient().resize(width).webp({ quality: 60, effort: 2 }).toBuffer()
 }
