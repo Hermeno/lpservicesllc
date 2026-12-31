@@ -5,7 +5,6 @@ import Button from '../../components/Button.astro'
 import Group from '../../components/admin/Group.astro'
 import Preview from '../../components/admin/Preview.astro'
 import { save } from '../../data/content'
-import { deleteUnusedPhotos } from '../../data/uploads'
 import Admin from '../../layouts/Admin.astro'
 
 const { section } = Astro.params
@@ -18,7 +17,6 @@ if (Astro.request.method === 'POST') {
     if (error instanceof InvalidForm) return new Response(error.message, { status: 400 })
     throw error
   }
-  deleteUnusedPhotos()
   return new Response()
 }
 

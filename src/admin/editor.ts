@@ -20,6 +20,18 @@ async function post(url: string, body: FormData) {
   throw new Error(response && response.status < 500 ? await response.text() : 'O servidor não respondeu. Tente de novo.')
 }
 
+/** “Salvar” waits while something is on its way to the server. */
+async function send(act: () => Promise<void>) {
+  button.disabled = true
+  try {
+    await act()
+  } catch (error) {
+    unsaved = true
+    say((error as Error).message)
+  }
+  button.disabled = false
+}
+
 /* Photos */
 
 function showPhoto(field: Element, photo: string, file: File) {
@@ -32,12 +44,12 @@ function showPhoto(field: Element, photo: string, file: File) {
   }
 }
 
-form.addEventListener('change', async ({ target }) => {
+form.addEventListener('change', ({ target }) => {
   if (!(target instanceof HTMLInputElement) || target.type !== 'file') return
   const files = [...target.files!]
   target.value = ''
 
-  try {
+  send(async () => {
     for (const [i, file] of files.entries()) {
       say(files.length > 1 ? `Enviando a foto ${i + 1} de ${files.length}…` : 'Enviando a foto…')
       const body = new FormData()
@@ -47,9 +59,7 @@ form.addEventListener('change', async ({ target }) => {
       showPhoto(field, photo, file)
       changed()
     }
-  } catch (error) {
-    say((error as Error).message)
-  }
+  })
 })
 
 /* Lists */
@@ -114,17 +124,15 @@ form.addEventListener('input', () => {
 // The browser can only point at a missing field when the item around it is open.
 form.addEventListener('invalid', ({ target }) => (target as Element).closest('details')?.setAttribute('open', ''), true)
 
-form.addEventListener('submit', async (event) => {
+form.addEventListener('submit', (event) => {
   event.preventDefault()
-  button.disabled = true
-  try {
-    await post(location.href, new FormData(form))
+  send(async () => {
+    say('Salvando…')
+    // Before the answer comes, because what is written meanwhile is not in it.
     unsaved = false
-    say('Pronto, o site já mudou.')
-  } catch (error) {
-    say((error as Error).message)
-  }
-  button.disabled = false
+    await post(location.href, new FormData(form))
+    if (!unsaved) say('Pronto, o site já mudou.')
+  })
 })
 
 window.addEventListener('beforeunload', (event) => {

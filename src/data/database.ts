@@ -17,7 +17,7 @@ export function db() {
     pragma journal_mode = wal;
     create table if not exists setting (name text primary key, value text not null) strict;
     create table if not exists photo (
-      photo text not null, width integer not null, file blob not null, added integer not null,
+      photo text not null, width integer not null, file blob not null,
       primary key (photo, width)
     ) strict;
     create table if not exists request (
