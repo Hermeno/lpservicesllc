@@ -1,11 +1,5 @@
 ---
-// Percentages of the home page photo: a new photo needs new positions.
-const spots = [
-  { label: 'Siding', service: 'exterior-painting', x: 77, y: 29 },
-  { label: 'Window trim', service: 'trim-and-doors', x: 74.6, y: 50 },
-  { label: 'Front door', service: 'trim-and-doors', x: 51.7, y: 56 },
-  { label: 'Fence', service: 'decks-and-fences', x: 90.5, y: 70 },
-]
+const spots = Astro.locals.content.home.spots.items
 ---
 
 {

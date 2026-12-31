@@ -1,0 +1,40 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+import { fileOf, sizeOf, widthsOf } from '../data/photos'
+
+interface Props extends HTMLAttributes<'img'> {
+  photo: string
+  alt: string
+  /** The box the photo fills, cropping what does not fit. A photo without a box needs `sizes`. */
+  box?: [width: number, height: number]
+  priority?: boolean
+}
+
+const { photo, box, priority, ...attributes } = Astro.props
+const { width, height } = sizeOf(photo)
+
+// A photo wider than its box needs a larger file, because the height is what has to fit.
+const overflow = box && Math.max(1, (width / height) * (box[1] / box[0]))
+---
+
+{
+  photo && (
+    <img
+      src={fileOf(photo)}
+      srcset={widthsOf(photo).map((width) => `${fileOf(photo, width)} ${width}w`).join(', ')}
+      sizes={box && `(min-width: ${box[0]}px) ${Math.round(box[0] * overflow!)}px, ${Math.round(100 * overflow!)}vw`}
+      width={box?.[0] ?? width}
+      height={box?.[1] ?? height}
+      style={box && { 'aspect-ratio': box.join('/') }}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
+      {...attributes}
+    />
+  )
+}
+
+<style>
+  img {
+    object-fit: cover;
+  }
+</style>

@@ -1,26 +1,22 @@
 ---
-import { getImage, Image } from 'astro:assets'
-import type { Photo } from '../data/gallery'
+import type { Content } from '../data/content'
+import { fileOf } from '../data/photos'
+import Photo from './Photo.astro'
 
 interface Props {
-  photos: Photo[]
+  photos: Content['gallery']['photos']['items']
 }
 
-const photos = await Promise.all(
-  Astro.props.photos.map(async (photo) => ({
-    ...photo,
-    full: await getImage({ src: photo.src, width: 1800, layout: 'none' }),
-  })),
-)
+const { photos } = Astro.props
 ---
 
 <ul class="photo-grid">
   {
-    photos.map(({ src, alt, caption, category, full }) => (
+    photos.map(({ photo, alt, caption, category }) => (
       <li data-category={category}>
-        <a href={full.src}>
-          <Image src={src} alt={alt} width={460} height={472} />
-          <span class="caption">{caption}</span>
+        <a href={fileOf(photo, 1920)}>
+          <Photo photo={photo} alt={alt || caption} box={[460, 472]} />
+          {caption && <span class="caption">{caption}</span>}
         </a>
       </li>
     ))
@@ -90,8 +86,6 @@ const photos = await Promise.all(
 
   a img {
     width: 100%;
-    aspect-ratio: 373 / 383;
-    object-fit: cover;
     transition: scale 0.4s;
   }
 
@@ -134,14 +128,6 @@ const photos = await Promise.all(
 
   .lightbox form {
     float: right;
-  }
-
-  .lightbox button {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: inherit;
-    cursor: pointer;
   }
 
   .lightbox button:hover {

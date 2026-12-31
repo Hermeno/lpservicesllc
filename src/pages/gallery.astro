@@ -1,22 +1,15 @@
 ---
-import banner from '../assets/photos/green-dining-room-white-wainscoting.jpg'
 import CallToAction from '../components/CallToAction.astro'
 import Hero from '../components/Hero.astro'
 import PhotoGrid from '../components/PhotoGrid.astro'
-import { categories, photos } from '../data/gallery'
 import Page from '../layouts/Page.astro'
+
+const { hero, photos, google } = Astro.locals.content.gallery
+const categories = new Set(photos.items.map(({ category }) => category).filter(Boolean))
 ---
 
-<Page
-  title="House Painting Gallery"
-  description="Painted living rooms, kitchens, front doors, porches, and full exteriors. Browse the gallery for color ideas before you ask for an estimate."
->
-  <Hero
-    photo={banner}
-    alt="Dining room with deep green walls and white wainscoting"
-    eyebrow="Gallery"
-    title="Fresh paint, room by room"
-  />
+<Page {...google}>
+  <Hero {...hero} />
 
   <section class="section container">
     <h2 class="visually-hidden">Photos</h2>
@@ -25,7 +18,7 @@ import Page from '../layouts/Page.astro'
         <legend class="visually-hidden">Show photos of</legend>
         {
           ['All', ...categories].map((category) => (
-            <label>
+            <label class="tab">
               <input class="visually-hidden" type="radio" name="category" value={category} checked={category === 'All'} />
               {category}
             </label>
@@ -33,7 +26,7 @@ import Page from '../layouts/Page.astro'
         }
       </fieldset>
     </form>
-    <PhotoGrid photos={photos} />
+    <PhotoGrid photos={photos.items} />
   </section>
 
   <CallToAction />
@@ -56,20 +49,5 @@ import Page from '../layouts/Page.astro'
     margin-bottom: 40px;
     padding: 0;
     border: 0;
-  }
-
-  label {
-    padding-block: 6px;
-    border-bottom: 3px solid transparent;
-    cursor: pointer;
-  }
-
-  label:has(:checked) {
-    border-color: var(--yellow);
-  }
-
-  label:has(:focus-visible) {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
   }
 </style>

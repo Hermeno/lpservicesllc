@@ -1,0 +1,13 @@
+{
+  "contacts": {
+    "phone": "(555) 555-0142",
+    "email": "info@example.com",
+    "facebook": "https://www.facebook.com/",
+    "instagram": "https://www.instagram.com/",
+    "city": "",
+    "state": ""
+  },
+  "link": {
+    "photo": "/assets/photos/link-preview-1200x630"
+  }
+}

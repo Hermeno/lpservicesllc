@@ -1,12 +1,10 @@
-// Phone, email and social profiles are placeholders until the owner sends the real ones.
-const phone = '(555) 555-0142'
+import type { Content } from './content'
 
 export const site = {
   name: 'Luciano Painting Services',
   legalName: 'Luciano Painting Services LLC',
-  phone,
-  phoneLink: `tel:+1${phone.replace(/\D/g, '')}`,
-  email: 'info@example.com',
-  facebook: 'https://www.facebook.com/',
-  instagram: 'https://www.instagram.com/',
 }
+
+export const phoneLink = (phone: string) => `tel:+1${phone.replace(/\D/g, '')}`
+
+export const placeOf = ({ city, state }: Content['business']['contacts']) => [city, state].filter(Boolean).join(', ')

@@ -1,0 +1,79 @@
+{
+  "hero": {
+    "photo": "/assets/photos/gray-paint-roller-2400x1086",
+    "alt": "Roller laying dark gray paint over a white wall",
+    "eyebrow": "Services",
+    "title": "Interior and exterior painting services"
+  },
+  "list": {
+    "items": [
+      {
+        "slug": "interior-painting",
+        "name": "Interior painting",
+        "scope": "Walls, ceilings, closets",
+        "description": "We cover the floors, move the furniture, and fix the dents and nail holes before the first coat. Walls and ceilings get even coverage and a sharp line where they meet the trim.",
+        "includes": "Bedrooms, living areas, and hallways\nCeilings and closets\nStains sealed before painting\nTouch-ups and cleanup at the end",
+        "photo": "/assets/photos/painter-rolling-by-door-frame-1200x900",
+        "alt": "Painter in a cap rolling a wall next to a door frame"
+      },
+      {
+        "slug": "exterior-painting",
+        "name": "Exterior painting",
+        "scope": "Siding, stucco, brick",
+        "description": "Sun, rain, and old paint all work against a new coat. We wash the house, scrape off the loose paint, prime the bare spots, and caulk the gaps. Then we paint when the weather's right.",
+        "includes": "Siding, stucco, and brick\nSoffits, fascia, and shutters\nPorches and garage doors\nWindow and door trim",
+        "photo": "/assets/photos/light-blue-farmhouse-1200x800",
+        "alt": "Two-story home with light blue board and batten siding and white trim"
+      },
+      {
+        "slug": "cabinet-painting",
+        "name": "Cabinet painting",
+        "scope": "Kitchens, baths, built-ins",
+        "description": "A new finish costs a lot less than new cabinets. We take the doors off, clean and sand every surface, and use primer and enamel made for cabinets, so the finish is smooth and easy to wipe down.",
+        "includes": "Kitchens, bathrooms, and built-ins\nDoors, drawer fronts, and cabinet boxes\nDoors labeled so they go back where they were\nHardware put back or swapped out",
+        "photo": "/assets/photos/white-kitchen-blue-island-1200x800",
+        "alt": "White kitchen cabinets with a light blue island"
+      },
+      {
+        "slug": "trim-and-doors",
+        "name": "Trim and doors",
+        "scope": "Baseboards, crown, casings",
+        "description": "Crisp trim makes the whole room look finished. We sand out the old brush marks, caulk the joints, and leave a smooth coat that holds up to shoes, vacuums, and fingerprints.",
+        "includes": "Baseboards and crown molding\nWindow and door casings\nInterior doors\nFront doors",
+        "photo": "/assets/photos/beige-staircase-white-balusters-1200x900",
+        "alt": "Staircase with white balusters, a white newel post, and painted trim"
+      },
+      {
+        "slug": "decks-and-fences",
+        "name": "Decks and fences",
+        "scope": "Stain, seal, repaint",
+        "description": "Wood dries out, grays, and splits when it sits in the weather. We wash it, sand the rough boards, and finish it with stain or solid color, depending on the wood and the look you want.",
+        "includes": "Washing and sanding\nClear, semi-transparent, or solid stain\nRailings, stairs, and pergolas\nFences and gates",
+        "photo": "/assets/photos/gray-painted-deck-1200x800",
+        "alt": "Backyard deck with steps and railings painted gray"
+      },
+      {
+        "slug": "drywall-repair",
+        "name": "Drywall repair",
+        "scope": "Holes, cracks, water stains",
+        "description": "Paint won't hide a bad wall. We patch the holes, retape cracked seams, and match the texture so the repair blends in once it's painted.",
+        "includes": "Dents, nail pops, and holes\nCracks over doors and windows\nWater stains sealed\nSmooth and textured surfaces",
+        "photo": "/assets/photos/joint-compound-on-trowel-1200x1798",
+        "alt": "Hands loading joint compound onto a trowel beside a white wall"
+      },
+      {
+        "slug": "commercial-painting",
+        "name": "Commercial painting",
+        "scope": "Offices, shops, rentals",
+        "description": "We paint offices, storefronts, and rental units, and plan the work around your hours so you can keep the doors open.",
+        "includes": "Evening and weekend work available\nRentals repainted between tenants\nLow-odor paint for occupied spaces\nHallways and common areas",
+        "photo": "/assets/photos/white-office-floor-1200x800",
+        "alt": "Open office floor with freshly painted white walls and columns"
+      }
+    ]
+  },
+  "google": {
+    "title": "Interior & Exterior Painting",
+    "description": "Interior and exterior painting, cabinets, trim and doors, decks and fences, drywall repair, and commercial work. See what each service includes."
+  }
+}

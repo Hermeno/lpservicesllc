@@ -1,0 +1,43 @@
+{
+  "hero": {
+    "photo": "/assets/photos/painters-taping-wall-2400x1080",
+    "alt": "Two painters taping off a white wall in a living room",
+    "eyebrow": "About us",
+    "title": "We paint like we live here"
+  },
+  "story": {
+    "photo": "/assets/photos/painter-on-blue-shutters-1200x1544",
+    "alt": "Painter in a bucket hat brushing blue paint on a window shutter",
+    "heading": "Who We Are",
+    "statement": "Luciano started this company to do the kind of paint job he would want in his own house.",
+    "text": "That means showing up when we said we would, covering what should stay clean, and fixing the wall before painting it. You deal with the same people from the first visit to the last touch-up, and we don't call it done until you've walked the job with us."
+  },
+  "steps": {
+    "heading": "How a Job Goes",
+    "items": [
+      {
+        "name": "Walk-through",
+        "text": "We look at the job together, talk about color and finish, and put the price in writing."
+      },
+      {
+        "name": "Prep",
+        "text": "Furniture moved and covered, floors protected, holes filled, rough spots sanded, gaps caulked."
+      },
+      {
+        "name": "Paint",
+        "text": "Primer where the surface needs it, then finish coats, with time to dry between them."
+      },
+      {
+        "name": "Final look",
+        "text": "You walk the job with us in good light. We touch up anything you spot, then clean up and go."
+      }
+    ]
+  },
+  "invite": {
+    "text": "Got a room, a house, or a fence to paint?"
+  },
+  "google": {
+    "title": "About Our Painters",
+    "description": "Meet the crew behind Luciano Painting Services LLC and see how a job goes, from the first walk-through to the final touch-up."
+  }
+}

@@ -1,14 +1,16 @@
 ---
-interface Props {
+import type { HTMLAttributes } from 'astro/types'
+
+interface Props extends HTMLAttributes<'button'> {
   href?: string
   outlined?: boolean
 }
 
-const { href, outlined } = Astro.props
-const Tag = href ? 'a' : 'button'
+const { outlined, ...attributes } = Astro.props
+const Tag = attributes.href ? 'a' : 'button'
 ---
 
-<Tag class:list={['button', { outlined }]} href={href}><slot /></Tag>
+<Tag class:list={['button', { outlined }]} {...attributes}><slot /></Tag>
 
 <style>
   .button {
@@ -22,7 +24,6 @@ const Tag = href ? 'a' : 'button'
     border: 2px solid var(--yellow);
     background: var(--yellow);
     color: var(--ink);
-    cursor: pointer;
   }
 
   .button::after {

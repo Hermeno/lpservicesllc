@@ -4,15 +4,17 @@ import Facebook from '../assets/icons/facebook.svg'
 import Instagram from '../assets/icons/instagram.svg'
 import Phone from '../assets/icons/phone.svg'
 import Pin from '../assets/icons/pin.svg'
-import { services } from '../data/services'
-import { site } from '../data/site'
+import { phoneLink, placeOf } from '../data/site'
 import ArrowLink from './ArrowLink.astro'
 import Logo from './Logo.astro'
+
+const { business, services } = Astro.locals.content
+const { phone, email, facebook, instagram } = business.contacts
 
 const pages = [
   { href: '/', label: 'Home' },
   { href: '/about/', label: 'About' },
-  { href: '/services/', label: 'Services', submenu: services },
+  { href: '/services/', label: 'Services', submenu: services.list.items },
   { href: '/gallery/', label: 'Gallery' },
   { href: '/contact/', label: 'Contact' },
 ]
@@ -22,11 +24,11 @@ const pages = [
   <Logo />
 
   <div class="contacts">
-    <a href={site.phoneLink}><Phone aria-hidden="true" />{site.phone}</a>
-    <a class="wide-only" href={`mailto:${site.email}`}><Email aria-hidden="true" />{site.email}</a>
-    <span class="wide-only"><Pin aria-hidden="true" />Free on-site estimates</span>
-    <a class="wide-only" href={site.facebook} aria-label="Facebook"><Facebook aria-hidden="true" /></a>
-    <a class="wide-only" href={site.instagram} aria-label="Instagram"><Instagram aria-hidden="true" /></a>
+    <a href={phoneLink(phone)}><Phone aria-hidden="true" />{phone}</a>
+    {email && <a class="wide-only" href={`mailto:${email}`}><Email aria-hidden="true" />{email}</a>}
+    <span class="wide-only"><Pin aria-hidden="true" />{placeOf(business.contacts) || 'Free on-site estimates'}</span>
+    {facebook && <a class="wide-only" href={facebook} aria-label="Facebook"><Facebook aria-hidden="true" /></a>}
+    {instagram && <a class="wide-only" href={instagram} aria-label="Instagram"><Instagram aria-hidden="true" /></a>}
   </div>
 
   <nav aria-label="Main">

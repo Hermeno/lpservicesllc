@@ -1,0 +1,67 @@
+{
+  "hero": {
+    "photo": "/assets/photos/craftsman-house-navy-siding-2880x1920",
+    "alt": "Craftsman home with navy shingle siding, white trim, and a stone front porch",
+    "eyebrow": "Interior & exterior",
+    "title": "House painting, inside and out",
+    "lead": "We patch, sand, and prime before any color goes on. You get sharp lines, even coverage, and a clean house at the end of every day."
+  },
+  "spots": {
+    "items": [
+      {
+        "label": "Siding",
+        "service": "exterior-painting",
+        "x": "77",
+        "y": "29"
+      },
+      {
+        "label": "Window trim",
+        "service": "trim-and-doors",
+        "x": "74.6",
+        "y": "50"
+      },
+      {
+        "label": "Front door",
+        "service": "trim-and-doors",
+        "x": "51.7",
+        "y": "56"
+      },
+      {
+        "label": "Fence",
+        "service": "decks-and-fences",
+        "x": "90.5",
+        "y": "70"
+      }
+    ]
+  },
+  "cards": {
+    "items": [
+      {
+        "service": "interior-painting",
+        "text": "Walls, ceilings, and trim in any room of the house."
+      },
+      {
+        "service": "exterior-painting",
+        "text": "Siding, trim, and porches prepped, primed, and painted."
+      },
+      {
+        "service": "cabinet-painting",
+        "text": "A smooth new finish for kitchens and bathrooms."
+      }
+    ]
+  },
+  "story": {
+    "photo": "/assets/photos/painters-taping-ceiling-line-1200x1544",
+    "alt": "Painter on a stepladder taping the ceiling line while another holds the ladder",
+    "heading": "Prep Comes First",
+    "statement": "Luciano Painting Services LLC paints homes, offices, storefronts, and rental units.",
+    "text": "Most of a paint job happens before the first coat. We move and cover the furniture, fill the holes, sand the rough spots, and caulk the gaps. That's what keeps the lines sharp and the finish looking good years from now. It takes longer, and it shows."
+  },
+  "services": {
+    "text": "From one room to the whole house. Pick what you need and we'll price it."
+  },
+  "google": {
+    "title": "House Painting, Inside and Out",
+    "description": "Interior, exterior, and cabinet painting with careful prep, sharp lines, and a clean house at the end of the day. Ask Luciano Painting Services for a free estimate."
+  }
+}

@@ -1,12 +1,21 @@
+import node from '@astrojs/node'
 import sitemap from '@astrojs/sitemap'
-import { defineConfig, fontProviders } from 'astro/config'
+import { defineConfig, envField, fontProviders } from 'astro/config'
 
 export default defineConfig({
   // Canonical links, the sitemap and robots.txt all follow this address.
   site: 'https://luciano-painting.onrender.com',
   trailingSlash: 'always',
+  output: 'server',
+  adapter: node({ mode: 'standalone' }),
+  // Browsers keep everything under /assets/ for a year.
+  build: { assets: 'assets', concurrency: 4 },
   integrations: [sitemap()],
-  image: { layout: 'constrained' },
+  env: {
+    schema: {
+      DATA_DIR: envField.string({ context: 'server', access: 'secret', default: 'data' }),
+    },
+  },
   fonts: [
     {
       provider: fontProviders.fontsource(),

@@ -2,10 +2,12 @@
 import House from '../assets/drawings/house.svg'
 import Email from '../assets/icons/email.svg'
 import Phone from '../assets/icons/phone.svg'
-import { services } from '../data/services'
-import { site } from '../data/site'
+import { phoneLink } from '../data/site'
 import Button from './Button.astro'
 import Heading from './Heading.astro'
+
+const { business, contact, services } = Astro.locals.content
+const { phone, email } = business.contacts
 
 const fields = [
   { name: 'Name', type: 'text', autocomplete: 'name', required: true },
@@ -17,36 +19,34 @@ const fields = [
 
 <section id="estimate" class="estimate container">
   <div class="aside dark">
-    <Heading>Free Estimate</Heading>
-    <p class="text">
-      Tell us what you want painted. We'll come by, take a look, and give you a price in writing.
-    </p>
+    <Heading>{contact.estimate.heading}</Heading>
+    <p class="text">{contact.estimate.text}</p>
     <address>
-      <a href={site.phoneLink}><Phone aria-hidden="true" />{site.phone}</a>
-      <a href={`mailto:${site.email}`}><Email aria-hidden="true" />{site.email}</a>
+      <a href={phoneLink(phone)}><Phone aria-hidden="true" />{phone}</a>
+      {email && <a href={`mailto:${email}`}><Email aria-hidden="true" />{email}</a>}
     </address>
     <House class="drawing" aria-hidden="true" />
   </div>
 
-  <form data-email={site.email}>
+  <form data-email={email}>
     {
       fields.map(({ name, required, ...input }) => (
         <label>
           {required ? name : `${name} (optional)`}
-          <input name={name} required={required} {...input} />
+          <input class="input" name={name} required={required} {...input} />
         </label>
       ))
     }
     <label class="wide">
       What needs painting?
-      <select name="Service">
-        {services.map(({ slug, name }) => <option data-slug={slug}>{name}</option>)}
+      <select class="input" name="Service">
+        {services.list.items.map(({ slug, name }) => <option data-slug={slug}>{name}</option>)}
         <option>Something else</option>
       </select>
     </label>
     <label class="wide">
       Tell us about the job (optional)
-      <textarea name="Details" rows="4" placeholder="Rooms, colors, timing, anything we should know"></textarea>
+      <textarea class="input" name="Details" rows="4" placeholder="Rooms, colors, timing, anything we should know"></textarea>
     </label>
     <div class="wide"><Button>Send request</Button></div>
     <p class="wide text" role="status"></p>
@@ -118,42 +118,6 @@ const fields = [
 
   .wide {
     grid-column: 1 / -1;
-  }
-
-  input,
-  select,
-  textarea {
-    display: block;
-    width: 100%;
-    margin-top: 8px;
-    padding: 0 18px;
-    border: 1px solid #8c8c8c;
-    border-radius: 0;
-    background: none;
-    color: inherit;
-    font-size: 1rem;
-  }
-
-  input,
-  select {
-    height: 56px;
-  }
-
-  select {
-    padding-right: 40px;
-    background: url('../assets/icons/chevron.svg') right 18px center / 12px no-repeat;
-    appearance: none;
-  }
-
-  textarea {
-    padding-block: 14px;
-    resize: vertical;
-  }
-
-  :is(input, select, textarea):focus {
-    border-color: var(--ink);
-    outline: 1px solid var(--ink);
-    outline-offset: 0;
   }
 
   form p:empty {

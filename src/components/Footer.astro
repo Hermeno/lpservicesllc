@@ -1,7 +1,10 @@
 ---
-import { services } from '../data/services'
-import { site } from '../data/site'
+import { phoneLink, placeOf, site } from '../data/site'
 import Logo from './Logo.astro'
+
+const { business, services } = Astro.locals.content
+const { phone, email, facebook, instagram } = business.contacts
+const place = placeOf(business.contacts)
 ---
 
 <footer class="dark">
@@ -12,7 +15,7 @@ import Logo from './Logo.astro'
       <h2>Services</h2>
       <ul>
         {
-          services.map(({ slug, name }) => (
+          services.list.items.map(({ slug, name }) => (
             <li>
               <a href={`/services/#${slug}`}>{name}</a>
             </li>
@@ -33,10 +36,11 @@ import Logo from './Logo.astro'
     <address>
       <h2>Contact</h2>
       <ul>
-        <li><a href={site.phoneLink}>{site.phone}</a></li>
-        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-        <li><a href={site.facebook}>Facebook</a></li>
-        <li><a href={site.instagram}>Instagram</a></li>
+        <li><a href={phoneLink(phone)}>{phone}</a></li>
+        {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
+        {facebook && <li><a href={facebook}>Facebook</a></li>}
+        {instagram && <li><a href={instagram}>Instagram</a></li>}
+        {place && <li>{place}</li>}
       </ul>
     </address>
   </div>

@@ -1,27 +1,28 @@
 ---
-import { Image } from 'astro:assets'
 import Heading from './Heading.astro'
+import Photo from './Photo.astro'
 
 interface Props {
-  photo: ImageMetadata
+  photo: string
   alt: string
   heading: string
   statement: string
+  text: string
 }
 
-const { photo, alt, heading, statement } = Astro.props
+const { photo, alt, heading, statement, text } = Astro.props
 ---
 
 <section class="story container">
   <div class="photo">
-    <Image src={photo} alt={alt} width={470} height={605} />
+    <Photo photo={photo} alt={alt} box={[470, 605]} />
   </div>
 
   <div>
     <Heading>{heading}</Heading>
     <p class="statement">{statement}</p>
-    <p class="text"><slot /></p>
-    <slot name="action" />
+    <p class="text">{text}</p>
+    <slot />
   </div>
 </section>
 
@@ -72,6 +73,7 @@ const { photo, alt, heading, statement } = Astro.props
 
   .text {
     margin-bottom: 60px;
+    white-space: pre-line;
   }
 
   @media (max-width: 1300px) {

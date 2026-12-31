@@ -1,0 +1,124 @@
+{
+  "hero": {
+    "photo": "/assets/photos/green-dining-room-white-wainscoting-2400x1602",
+    "alt": "Dining room with deep green walls and white wainscoting",
+    "eyebrow": "Gallery",
+    "title": "Fresh paint, room by room"
+  },
+  "photos": {
+    "items": [
+      {
+        "photo": "/assets/photos/teal-bungalow-white-trim-1600x1066",
+        "caption": "Teal siding, white trim",
+        "category": "Exteriors",
+        "alt": "Bungalow with teal lap siding, white trim, and a white front porch railing"
+      },
+      {
+        "photo": "/assets/photos/green-dining-room-white-wainscoting-2400x1602",
+        "caption": "Deep green over white wainscoting",
+        "category": "Interiors",
+        "alt": "Empty dining room with deep green walls above white wainscoting and a white tray ceiling"
+      },
+      {
+        "photo": "/assets/photos/sage-green-kitchen-cabinets-1600x1066",
+        "caption": "Sage green cabinets",
+        "category": "Cabinets",
+        "alt": "Kitchen with sage green cabinets, white walls, and a white island top"
+      },
+      {
+        "photo": "/assets/photos/stained-front-door-white-railings-1200x1714",
+        "caption": "Stained front door, white railings",
+        "category": "Doors and decks",
+        "alt": "Stained wood front door with white porch railings and gray steps"
+      },
+      {
+        "photo": "/assets/photos/navy-dining-room-tray-ceiling-1600x1066",
+        "caption": "Navy walls, white ceiling",
+        "category": "Interiors",
+        "alt": "Dining room with navy walls, white wainscoting, and a white tray ceiling"
+      },
+      {
+        "photo": "/assets/photos/pale-blue-porch-rocking-chairs-1600x1066",
+        "caption": "Pale blue siding, gray porch floor",
+        "category": "Exteriors",
+        "alt": "Front porch with pale blue siding, a gray painted floor, and white rocking chairs"
+      },
+      {
+        "photo": "/assets/photos/yellow-living-room-white-built-ins-1600x1066",
+        "caption": "Warm yellow living room",
+        "category": "Interiors",
+        "alt": "Living room with warm yellow walls, white trim, and white built-in shelves"
+      },
+      {
+        "photo": "/assets/photos/navy-kitchen-cabinets-1600x1068",
+        "caption": "Navy lower cabinets",
+        "category": "Cabinets",
+        "alt": "Kitchen with navy lower cabinets, brass pulls, and white subway tile"
+      },
+      {
+        "photo": "/assets/photos/white-farmhouse-black-shutters-1600x1066",
+        "caption": "White siding, black shutters",
+        "category": "Exteriors",
+        "alt": "White farmhouse-style home with black shutters and a white garage door"
+      },
+      {
+        "photo": "/assets/photos/gray-staircase-white-trim-1600x1066",
+        "caption": "Soft gray walls, white trim",
+        "category": "Interiors",
+        "alt": "Two-story entry with soft gray walls, white baseboards, and a white and wood staircase"
+      },
+      {
+        "photo": "/assets/photos/wood-deck-railing-1600x1066",
+        "caption": "Wood deck and railing",
+        "category": "Doors and decks",
+        "alt": "Covered wood deck with a matching railing and a white ceiling"
+      },
+      {
+        "photo": "/assets/photos/blue-siding-black-garage-door-1600x1066",
+        "caption": "Blue siding, black garage door",
+        "category": "Exteriors",
+        "alt": "Black garage door framed in white trim on a house with blue siding"
+      },
+      {
+        "photo": "/assets/photos/white-board-and-batten-entry-1600x1066",
+        "caption": "White board and batten",
+        "category": "Interiors",
+        "alt": "Entryway with a white board and batten wall, wood pegs, and a black bench"
+      },
+      {
+        "photo": "/assets/photos/navy-bathroom-vanity-1200x1800",
+        "caption": "Navy bathroom vanity",
+        "category": "Cabinets",
+        "alt": "Bathroom vanity painted navy with brass knobs and a white countertop"
+      },
+      {
+        "photo": "/assets/photos/seafoam-house-picket-fence-1600x1066",
+        "caption": "Seafoam siding, white porch",
+        "category": "Exteriors",
+        "alt": "Two-story house with seafoam siding, white porch columns, and a white picket fence"
+      },
+      {
+        "photo": "/assets/photos/teal-accent-wall-office-1600x1066",
+        "caption": "Teal accent wall",
+        "category": "Interiors",
+        "alt": "Home office with one teal accent wall, white trim, and glass French doors"
+      },
+      {
+        "photo": "/assets/photos/yellow-door-white-casing-1200x1928",
+        "caption": "Yellow door, white casing",
+        "category": "Doors and decks",
+        "alt": "Bright yellow door with a nine-pane window and white casing"
+      },
+      {
+        "photo": "/assets/photos/victorian-porch-white-trim-1200x1800",
+        "caption": "Victorian porch trim",
+        "category": "Exteriors",
+        "alt": "Victorian porch with white turned posts and brackets against red siding"
+      }
+    ]
+  },
+  "google": {
+    "title": "House Painting Gallery",
+    "description": "Painted living rooms, kitchens, front doors, porches, and full exteriors. Browse the gallery for color ideas before you ask for an estimate."
+  }
+}

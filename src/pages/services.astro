@@ -1,39 +1,31 @@
 ---
-import { Image } from 'astro:assets'
-import banner from '../assets/photos/gray-paint-roller.jpg'
 import ArrowLink from '../components/ArrowLink.astro'
 import CallToAction from '../components/CallToAction.astro'
 import Hero from '../components/Hero.astro'
-import { services } from '../data/services'
+import Photo from '../components/Photo.astro'
 import Page from '../layouts/Page.astro'
+
+const { hero, list, google } = Astro.locals.content.services
 ---
 
-<Page
-  title="Interior & Exterior Painting"
-  description="Interior and exterior painting, cabinets, trim and doors, decks and fences, drywall repair, and commercial work. See what each service includes."
->
-  <Hero
-    photo={banner}
-    alt="Roller laying dark gray paint over a white wall"
-    eyebrow="Services"
-    title="Interior and exterior painting services"
-  />
+<Page {...google}>
+  <Hero {...hero} />
 
   <div class="section container">
     {
-      services.map(({ slug, name, description, includes, photo, alt }) => (
+      list.items.map(({ slug, name, description, includes, photo, alt }) => (
         <section id={slug} class="service">
           <h2>{name}</h2>
           <div>
             <p class="text">{description}</p>
             <ul class="text">
-              {includes.map((item) => (
+              {includes.split('\n').map((item) => (
                 <li>{item}</li>
               ))}
             </ul>
             <ArrowLink href={`/contact/?service=${slug}`} context={`for ${name.toLowerCase()}`}>Get a price</ArrowLink>
           </div>
-          <Image src={photo} alt={alt} width={373} height={280} />
+          <Photo photo={photo} alt={alt} box={[373, 280]} />
         </section>
       ))
     }

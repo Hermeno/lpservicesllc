@@ -1,18 +1,19 @@
 ---
-import { services } from '../data/services'
 import ArrowLink from './ArrowLink.astro'
 import Heading from './Heading.astro'
+
+const { home, services } = Astro.locals.content
 ---
 
 <div class="grid">
   <div class="cell intro">
     <Heading>Services</Heading>
-    <p class="text">From one room to the whole house. Pick what you need and we'll price it.</p>
+    <p class="text">{home.services.text}</p>
     <a href="/services/">All services</a>
   </div>
 
   {
-    services.map(({ slug, name, scope }) => (
+    services.list.items.map(({ slug, name, scope }) => (
       <article class="cell">
         <h3>{name}</h3>
         <p>{scope}</p>
@@ -90,7 +91,8 @@ import Heading from './Heading.astro'
       margin-block: 20px;
     }
 
-    .cell:last-child {
+    /* Alone in its row. */
+    .cell:last-child:nth-child(even) {
       grid-column: 1 / 3;
     }
 

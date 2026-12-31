@@ -1,0 +1,41 @@
+{
+  "hero": {
+    "photo": "/assets/photos/brush-on-paint-can-2400x1198",
+    "alt": "Paintbrush with yellow bristles resting on the lid of a paint can",
+    "eyebrow": "Contact",
+    "title": "Get your free painting estimate"
+  },
+  "estimate": {
+    "heading": "Free Estimate",
+    "text": "Tell us what you want painted. We'll come by, take a look, and give you a price in writing."
+  },
+  "questions": {
+    "heading": "Common Questions",
+    "items": [
+      {
+        "question": "How much does it cost to paint a house?",
+        "answer": "It depends on the size of the job, the shape the surface is in, and the paint you choose. Once we've seen it, you get one written price that covers labor and materials."
+      },
+      {
+        "question": "How long will it take?",
+        "answer": "Most single rooms take a day or two. A full exterior usually takes several days, longer if the weather turns. You'll have a schedule before we start."
+      },
+      {
+        "question": "Do I need to move my furniture?",
+        "answer": "Just the small and fragile things. We move the big pieces to the middle of the room and cover them."
+      },
+      {
+        "question": "Can you help me choose a color?",
+        "answer": "Yes. We can brush samples on the wall so you see the color in your own light before you commit."
+      },
+      {
+        "question": "What kind of paint do you use?",
+        "answer": "It depends on the surface: washable paint for busy rooms, enamel for trim and cabinets, and exterior paint made for your climate. If you have a brand in mind, we'll use it."
+      }
+    ]
+  },
+  "google": {
+    "title": "Free Painting Estimate",
+    "description": "Ask for a free painting estimate. Tell us about the rooms, siding, cabinets, or deck you want painted and get a price in writing."
+  }
+}

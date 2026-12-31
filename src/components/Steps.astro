@@ -1,32 +1,15 @@
 ---
 import Heading from './Heading.astro'
 
-const steps = [
-  {
-    name: 'Walk-through',
-    text: 'We look at the job together, talk about color and finish, and put the price in writing.',
-  },
-  {
-    name: 'Prep',
-    text: 'Furniture moved and covered, floors protected, holes filled, rough spots sanded, gaps caulked.',
-  },
-  {
-    name: 'Paint',
-    text: 'Primer where the surface needs it, then finish coats, with time to dry between them.',
-  },
-  {
-    name: 'Final look',
-    text: 'You walk the job with us in good light. We touch up anything you spot, then clean up and go.',
-  },
-]
+const { heading, items } = Astro.locals.content.about.steps
 ---
 
 <section class="paper section">
   <div class="split container">
-    <Heading>How a Job Goes</Heading>
+    <Heading>{heading}</Heading>
     <dl>
       {
-        steps.map(({ name, text }) => (
+        items.map(({ name, text }) => (
           <div>
             <dt>{name}</dt>
             <dd class="text">{text}</dd>

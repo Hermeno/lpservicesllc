@@ -2,35 +2,25 @@
 import House from '../assets/drawings/house.svg'
 import Kitchen from '../assets/drawings/kitchen.svg'
 import LivingRoom from '../assets/drawings/living-room.svg'
-import { services } from '../data/services'
 import ArrowLink from './ArrowLink.astro'
 
-const cards = [
-  {
-    slug: 'interior-painting',
-    text: 'Walls, ceilings, and trim in any room of the house.',
-    Drawing: LivingRoom,
-  },
-  {
-    slug: 'exterior-painting',
-    text: 'Siding, trim, and porches prepped, primed, and painted.',
-    Drawing: House,
-  },
-  {
-    slug: 'cabinet-painting',
-    text: 'A smooth new finish for kitchens and bathrooms.',
-    Drawing: Kitchen,
-  },
-].map((card) => ({ ...card, name: services.find(({ slug }) => slug === card.slug)!.name }))
+const DRAWINGS = [LivingRoom, House, Kitchen]
+
+const { home, services } = Astro.locals.content
+const cards = home.cards.items.map((card, i) => ({
+  ...card,
+  name: services.list.items.find(({ slug }) => slug === card.service)?.name,
+  Drawing: DRAWINGS[i],
+}))
 ---
 
 <div class="cards container">
   {
-    cards.map(({ slug, name, text, Drawing }) => (
+    cards.map(({ service, name, text, Drawing }) => name && (
       <article class="card dark">
         <h2>{name}</h2>
         <p class="text">{text}</p>
-        <ArrowLink href={`/services/#${slug}`} context={`about ${name.toLowerCase()}`}>Read more</ArrowLink>
+        <ArrowLink href={`/services/#${service}`} context={`about ${name.toLowerCase()}`}>Read more</ArrowLink>
         <Drawing class="drawing" aria-hidden="true" />
       </article>
     ))

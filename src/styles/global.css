@@ -37,6 +37,11 @@ a {
   text-decoration: none;
 }
 
+h1 {
+  font-size: 2.125rem;
+  line-height: 1.2;
+}
+
 h2 {
   font-size: 1.625rem;
   font-weight: 700;
@@ -47,7 +52,8 @@ p {
   text-wrap: pretty;
 }
 
-ul {
+ul,
+ol {
   padding: 0;
   list-style: none;
 }
@@ -61,6 +67,54 @@ input,
 select,
 textarea {
   font: inherit;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin-top: 8px;
+  padding: 0 18px;
+  border: 1px solid #8c8c8c;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font-size: 1rem;
+}
+
+.input:focus {
+  border-color: var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: 0;
+}
+
+select.input {
+  padding-right: 40px;
+  background: url('../assets/icons/chevron.svg') right 18px center / 12px no-repeat;
+  appearance: none;
+}
+
+textarea.input {
+  height: auto;
+  padding-block: 14px;
+  resize: vertical;
 }
 
 :focus-visible {
@@ -102,6 +156,22 @@ textarea {
   color-scheme: dark;
   background: var(--ink);
   color: #fff;
+}
+
+/* One of several choices, around its radio button. */
+.tab {
+  padding-block: 6px;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.tab:has(:checked) {
+  border-color: var(--yellow);
+}
+
+.tab:has(:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 .visually-hidden {
