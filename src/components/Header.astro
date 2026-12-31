@@ -115,9 +115,12 @@ const pages = [
     padding-block: 10px;
   }
 
-  .menu a:hover,
-  .menu [aria-current] {
+  .menu a:hover {
     color: var(--yellow);
+  }
+
+  .menu [aria-current] {
+    box-shadow: 0 2px var(--yellow);
   }
 
   .submenu {
@@ -148,11 +151,12 @@ const pages = [
 
     .header > :global(.logo) {
       grid-row: 1;
+      width: 130px;
     }
 
     .contacts {
       justify-content: flex-end;
-      padding-right: 0;
+      padding: 0;
       border: 0;
       font-size: 0.9375rem;
     }
@@ -160,12 +164,14 @@ const pages = [
     nav {
       grid-column: 1 / 3;
       padding: 6px 0;
+      font-size: clamp(0.875rem, 4vw, 0.9375rem);
       border-bottom: 1px solid rgb(255 255 255 / 0.14);
     }
 
     .menu {
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 12px;
+      gap: 0 8px;
       width: min(100%, 460px);
     }
 

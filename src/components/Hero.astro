@@ -60,9 +60,10 @@ const { photo, alt, eyebrow, title, tall } = Astro.props
     translate: -50% -50%;
   }
 
+  /* Dark enough for white text to stay readable over any photo, even a white wall. */
   .photo img {
     width: 100%;
-    filter: brightness(0.5);
+    filter: brightness(0.46);
   }
 
   .content {
@@ -106,6 +107,7 @@ const { photo, alt, eyebrow, title, tall } = Astro.props
     font-size: clamp(2.25rem, 1.2rem + 4.6vw, 4.5rem);
     font-weight: 700;
     line-height: 1.165;
+    text-wrap: balance;
   }
 
   @media (max-width: 1300px) {

@@ -28,9 +28,9 @@ const { photo, alt, heading, statement } = Astro.props
 <style>
   .story {
     display: grid;
-    grid-template-columns: 470px 1fr;
+    grid-template-columns: 470fr 570fr;
     align-items: center;
-    gap: 120px;
+    gap: clamp(50px, 8.3vw, 120px);
     padding-block: 132px 107px;
   }
 
@@ -79,7 +79,7 @@ const { photo, alt, heading, statement } = Astro.props
     }
   }
 
-  @media (max-width: 999px) {
+  @media (max-width: 740px) {
     .story {
       grid-template-columns: minmax(0, 470px);
       gap: 130px;
