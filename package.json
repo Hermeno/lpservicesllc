@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "start": "HOST=0.0.0.0 node --env-file-if-exists=.env dist/server/entry.mjs",
+    "test": "astro build && node --test",
     "password": "node scripts/password.ts"
   },
   "dependencies": {
