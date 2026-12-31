@@ -30,7 +30,7 @@ const questions = [
 ]
 ---
 
-<section class="questions section container">
+<section class="split section container">
   <Heading>Common Questions</Heading>
   <div>
     {
@@ -45,12 +45,6 @@ const questions = [
 </section>
 
 <style>
-  .questions {
-    display: grid;
-    grid-template-columns: 470px 1fr;
-    gap: 50px 120px;
-  }
-
   details {
     border-top: 1px solid var(--line);
   }
@@ -81,11 +75,5 @@ const questions = [
 
   p {
     padding-bottom: 30px;
-  }
-
-  @media (max-width: 999px) {
-    .questions {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

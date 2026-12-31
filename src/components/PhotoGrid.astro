@@ -9,7 +9,7 @@ interface Props {
 const photos = await Promise.all(
   Astro.props.photos.map(async (photo) => ({
     ...photo,
-    full: await getImage({ src: photo.src, width: 1800 }),
+    full: await getImage({ src: photo.src, width: 1800, layout: 'none' }),
   })),
 )
 ---
@@ -130,7 +130,6 @@ const photos = await Promise.all(
     display: inline-flex;
     gap: 26px;
     padding: 16px 20px;
-    font-size: 0.9375rem;
   }
 
   .lightbox form {

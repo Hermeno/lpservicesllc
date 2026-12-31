@@ -20,17 +20,19 @@ import Page from '../layouts/Page.astro'
 
   <section class="section container">
     <h2 class="visually-hidden">Photos</h2>
-    <fieldset class="filter">
-      <legend class="visually-hidden">Show photos of</legend>
-      {
-        ['All', ...categories].map((category) => (
-          <label>
-            <input class="visually-hidden" type="radio" name="category" value={category} checked={category === 'All'} />
-            {category}
-          </label>
-        ))
-      }
-    </fieldset>
+    <form autocomplete="off">
+      <fieldset class="filter">
+        <legend class="visually-hidden">Show photos of</legend>
+        {
+          ['All', ...categories].map((category) => (
+            <label>
+              <input class="visually-hidden" type="radio" name="category" value={category} checked={category === 'All'} />
+              {category}
+            </label>
+          ))
+        }
+      </fieldset>
+    </form>
     <PhotoGrid photos={photos} />
   </section>
 

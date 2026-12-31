@@ -2,39 +2,37 @@
 import House from '../assets/drawings/house.svg'
 import Kitchen from '../assets/drawings/kitchen.svg'
 import LivingRoom from '../assets/drawings/living-room.svg'
+import { services } from '../data/services'
 import ArrowLink from './ArrowLink.astro'
 
 const cards = [
   {
-    Drawing: LivingRoom,
-    title: 'Interior painting',
+    slug: 'interior-painting',
     text: 'Walls, ceilings, and trim in any room of the house.',
-    href: '/services/#interior-painting',
+    Drawing: LivingRoom,
   },
   {
-    Drawing: House,
-    title: 'Exterior painting',
+    slug: 'exterior-painting',
     text: 'Siding, trim, and porches prepped, primed, and painted.',
-    href: '/services/#exterior-painting',
+    Drawing: House,
   },
   {
-    Drawing: Kitchen,
-    title: 'Cabinet painting',
+    slug: 'cabinet-painting',
     text: 'A smooth new finish for kitchens and bathrooms.',
-    href: '/services/#cabinet-painting',
+    Drawing: Kitchen,
   },
-]
+].map((card) => ({ ...card, name: services.find(({ slug }) => slug === card.slug)!.name }))
 ---
 
 <div class="cards container">
   {
-    cards.map(({ Drawing, title, text, href }) => (
+    cards.map(({ slug, name, text, Drawing }) => (
       <article class="card dark">
-        <h2>{title}</h2>
+        <h2>{name}</h2>
         <p class="text">{text}</p>
-        <ArrowLink href={href}>
+        <ArrowLink href={`/services/#${slug}`}>
           <span>
-            Read more<span class="visually-hidden"> about {title.toLowerCase()}</span>
+            Read more<span class="visually-hidden"> about {name.toLowerCase()}</span>
           </span>
         </ArrowLink>
         <Drawing class="drawing" aria-hidden="true" />
@@ -67,12 +65,6 @@ const cards = [
     width: 10px;
     aspect-ratio: 1;
     background: var(--yellow);
-  }
-
-  h2 {
-    font-size: 1.625rem;
-    font-weight: 700;
-    line-height: 1.35;
   }
 
   p {

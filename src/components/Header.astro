@@ -25,8 +25,8 @@ const pages = [
     <a href={site.phoneLink}><Phone aria-hidden="true" />{site.phone}</a>
     <a class="wide-only" href={`mailto:${site.email}`}><Email aria-hidden="true" />{site.email}</a>
     <span class="wide-only"><Pin aria-hidden="true" />Free on-site estimates</span>
-    <a class="profile wide-only" href={site.facebook} aria-label="Facebook"><Facebook aria-hidden="true" /></a>
-    <a class="profile wide-only" href={site.instagram} aria-label="Instagram"><Instagram aria-hidden="true" /></a>
+    <a class="wide-only" href={site.facebook} aria-label="Facebook"><Facebook aria-hidden="true" /></a>
+    <a class="wide-only" href={site.instagram} aria-label="Instagram"><Instagram aria-hidden="true" /></a>
   </div>
 
   <nav aria-label="Main">
@@ -88,17 +88,16 @@ const pages = [
     white-space: nowrap;
   }
 
-  .contacts :global(svg) {
+  .contacts svg {
     width: 14px;
   }
 
-  span + .profile {
-    margin-left: auto;
+  .contacts span {
+    margin-right: auto;
   }
 
   nav {
     justify-content: space-between;
-    font-size: 0.9375rem;
   }
 
   .menu {
@@ -152,6 +151,7 @@ const pages = [
     .header > :global(.logo) {
       grid-row: 1;
       width: 130px;
+      height: 113px;
     }
 
     .contacts {

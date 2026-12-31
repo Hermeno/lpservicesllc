@@ -22,7 +22,7 @@ const steps = [
 ---
 
 <section class="paper section">
-  <div class="steps container">
+  <div class="split container">
     <Heading>How a Job Goes</Heading>
     <dl>
       {
@@ -38,12 +38,6 @@ const steps = [
 </section>
 
 <style>
-  .steps {
-    display: grid;
-    grid-template-columns: 470px 1fr;
-    gap: 50px 120px;
-  }
-
   dl div {
     display: grid;
     grid-template-columns: 170px 1fr;
@@ -57,7 +51,6 @@ const steps = [
   }
 
   @media (max-width: 999px) {
-    .steps,
     dl div {
       grid-template-columns: 1fr;
     }

@@ -96,7 +96,6 @@ const fields = [
   address {
     display: grid;
     gap: 14px;
-    font-style: normal;
   }
 
   address a {
@@ -105,7 +104,7 @@ const fields = [
     gap: 14px;
   }
 
-  address :global(svg) {
+  address svg {
     width: 16px;
     color: var(--yellow);
   }
@@ -121,10 +120,6 @@ const fields = [
     grid-column: 1 / -1;
   }
 
-  label {
-    font-size: 0.9375rem;
-  }
-
   input,
   select,
   textarea {
@@ -136,6 +131,7 @@ const fields = [
     border-radius: 0;
     background: none;
     color: inherit;
+    font-size: 1rem;
   }
 
   input,
