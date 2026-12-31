@@ -4,6 +4,9 @@ import sharp from 'sharp'
 // Its full size is part of the name, so a page can save the space before the photo arrives.
 const WIDTHS = [480, 720, 1080, 1440, 1920]
 
+/** What the panel accepts. An iPhone turns its own format into JPEG by itself. */
+export const PHOTO_TYPES = ['image/jpeg', 'image/png', 'image/webp']
+
 export function sizeOf(photo: string) {
   const [width, height] = photo.slice(photo.lastIndexOf('-') + 1).split('x').map(Number)
   return { width, height }

@@ -1,0 +1,106 @@
+---
+import type { AnyGroup } from '../../admin/forms'
+import { PHOTO_TYPES } from '../../data/photos'
+import Field from './Field.astro'
+import Item from './Item.astro'
+
+interface Props {
+  name: string
+  group: AnyGroup
+  values: Record<string, string> & { items?: Record<string, string>[] }
+}
+
+const { name, group, values } = Astro.props
+const { title, hint, fields, items: list } = group
+const isPhotoList = Object.keys(list?.fields ?? {})[0] === 'photo'
+---
+
+<fieldset>
+  <legend>{title}</legend>
+  {hint && <p>{hint}</p>}
+  {Object.entries(fields).map(([key, field]) => <Field name={`${name}.${key}`} field={field} value={values[key]} />)}
+  {
+    list && (
+      <div class="list" data-newest-first={isPhotoList || undefined}>
+        <ol>
+          {values.items?.map((item) => (
+            <Item name={`${name}.items`} list={list} values={item} />
+          ))}
+        </ol>
+        {list.add && (
+          <>
+            <template>
+              <Item name={`${name}.items`} list={list} />
+            </template>
+            {isPhotoList ? (
+              <label class="add">
+                {list.add}
+                <input class="visually-hidden" type="file" accept={PHOTO_TYPES.join()} multiple />
+              </label>
+            ) : (
+              <button class="add" type="button" data-action="add">
+                {list.add}
+              </button>
+            )}
+          </>
+        )}
+      </div>
+    )
+  }
+</fieldset>
+
+<style>
+  fieldset {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+    padding: 38px 0 44px;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  legend {
+    float: left;
+    padding: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin-top: -14px;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  [data-newest-first] .add {
+    order: -1;
+  }
+
+  .add {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 56px;
+    border-top: 1px solid var(--line);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .add::after {
+    content: '';
+    width: 13px;
+    aspect-ratio: 1;
+    background: linear-gradient(var(--ink) 0 0) 50% / 100% 3px no-repeat, linear-gradient(var(--ink) 0 0) 50% / 3px 100% no-repeat;
+  }
+
+  .add:has(:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+  }
+</style>

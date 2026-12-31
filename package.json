@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "start": "HOST=0.0.0.0 node dist/server/entry.mjs"
+    "start": "HOST=0.0.0.0 node --env-file-if-exists=.env dist/server/entry.mjs",
+    "password": "node scripts/password.ts"
   },
   "dependencies": {
     "@astrojs/node": "^11.2.3",

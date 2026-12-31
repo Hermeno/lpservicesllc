@@ -1,0 +1,96 @@
+---
+import type { List } from '../../admin/forms'
+import { fileOf } from '../../data/photos'
+import Field from './Field.astro'
+
+interface Props {
+  name: string
+  list: List
+  values?: Record<string, string>
+}
+
+const { name, list, values = {} } = Astro.props
+const services = Astro.locals.content.services.list.items
+
+const [title, titleField] = Object.entries(list.fields).find(([, { type }]) => type !== 'photo')!
+const text = titleField.type === 'service' ? services.find(({ slug }) => slug === values[title])?.name : values[title]
+---
+
+<li>
+  <details name={name}>
+    <summary draggable={list.add ? 'true' : undefined}>
+      {'photo' in list.fields && <img src={values.photo && fileOf(values.photo, 480)} alt="" loading="lazy" />}
+      <span data-title={`${name}.${title}`}>{text || 'Novo'}</span>
+    </summary>
+
+    <div class="fields">
+      {Object.entries(list.fields).map(([key, field]) => <Field name={`${name}.${key}`} field={field} value={values[key]} />)}
+      {
+        list.add && (
+          <div class="actions">
+            <button type="button" data-action="up">Subir</button>
+            <button type="button" data-action="down">Descer</button>
+            <button type="button" data-action="remove">Apagar</button>
+          </div>
+        )
+      }
+    </div>
+  </details>
+</li>
+
+<style>
+  li {
+    border-top: 1px solid var(--line);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 64px;
+  }
+
+  summary::after {
+    content: '+';
+    margin-left: auto;
+    font-size: 1.25rem;
+    font-weight: 400;
+  }
+
+  [open] > summary::after {
+    content: '–';
+  }
+
+  summary img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    background: var(--line);
+  }
+
+  .fields {
+    display: grid;
+    gap: 20px;
+    padding-block: 14px 30px;
+  }
+
+  .actions {
+    display: flex;
+    gap: 26px;
+  }
+
+  button {
+    padding-block: 4px;
+    border-bottom: 1px solid var(--yellow);
+    font-size: 0.875rem;
+  }
+
+  button:last-child {
+    margin-left: auto;
+  }
+
+  li:first-child [data-action='up'],
+  li:last-child [data-action='down'] {
+    visibility: hidden;
+  }
+</style>

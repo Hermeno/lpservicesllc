@@ -1,0 +1,118 @@
+---
+import { deleteRequest, openRequests } from '../../data/requests'
+import { phoneLink } from '../../data/site'
+import Admin from '../../layouts/Admin.astro'
+
+if (Astro.request.method === 'POST') {
+  deleteRequest(Number((await Astro.request.formData()).get('id')))
+  return Astro.redirect('/admin/requests/', 303)
+}
+
+const requests = openRequests()
+const date = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeStyle: 'short', timeZone: 'America/New_York' })
+---
+
+<Admin title="Pedidos">
+  <main class="container section">
+    <h1>Pedidos</h1>
+    {requests.length === 0 && <p class="text">Quando alguém preencher o formulário do site, o pedido aparece aqui.</p>}
+    {
+      requests.map(({ id, at, seen, name, phone, email, zip, service, details }) => (
+        <details name="requests">
+          <summary class:list={{ new: !seen }}>
+            <strong>{name}</strong>
+            <span>{service}</span>
+            <time datetime={new Date(at).toISOString()}>{date.format(at)}</time>
+          </summary>
+          <dl>
+            <dt>Telefone</dt>
+            <dd><a href={phoneLink(phone)}>{phone}</a></dd>
+            {email && <dt>E-mail</dt>}
+            {email && <dd><a href={`mailto:${email}`}>{email}</a></dd>}
+            <dt>ZIP code</dt>
+            <dd>{zip}</dd>
+            {details && <dt>O que pediu</dt>}
+            {details && <dd class="details">{details}</dd>}
+          </dl>
+          <form method="post" onsubmit="return confirm('Apagar este pedido para sempre?')">
+            <button name="id" value={id}>Apagar o pedido</button>
+          </form>
+        </details>
+      ))
+    }
+  </main>
+</Admin>
+
+<style>
+  h1 {
+    margin-bottom: 40px;
+  }
+
+  details {
+    border-top: 1px solid var(--line);
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 4px 30px;
+    align-items: baseline;
+    padding-block: 24px;
+  }
+
+  strong {
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  .new strong {
+    font-weight: 700;
+  }
+
+  .new strong::before {
+    content: '';
+    display: inline-block;
+    width: 10px;
+    aspect-ratio: 1;
+    margin-right: 12px;
+    background: var(--yellow);
+  }
+
+  span,
+  time,
+  dt {
+    color: var(--muted);
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: 170px 1fr;
+    gap: 10px 20px;
+  }
+
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .details {
+    max-width: 65ch;
+    white-space: pre-line;
+  }
+
+  form {
+    padding-block: 24px 34px;
+  }
+
+  button {
+    padding-block: 4px;
+    border-bottom: 1px solid var(--yellow);
+  }
+
+  @media (max-width: 740px) {
+    summary,
+    dl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+import { forms } from '../admin/forms'
+import ArrowLink from '../components/ArrowLink.astro'
+import Logo from '../components/Logo.astro'
+import { isTrial } from '../data/database'
+import { newRequests } from '../data/requests'
+import Document from './Document.astro'
+
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+
+const menu = [
+  { href: '/admin/requests/', label: 'Pedidos', count: newRequests() },
+  ...Object.entries(forms).map(([section, { name }]) => ({ href: `/admin/${section}/`, label: name, count: 0 })),
+  { href: '/admin/password/', label: 'Senha', count: 0 },
+]
+---
+
+<Document lang="pt-BR">
+  <Fragment slot="head">
+    <title>{title} | Painel</title>
+    <meta name="robots" content="noindex" />
+  </Fragment>
+
+  <header class="dark">
+    <Logo />
+    <nav>
+      {
+        menu.map(({ href, label, count }) => (
+          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+            {label}
+            {count > 0 && <b>{count}</b>}
+          </a>
+        ))
+      }
+    </nav>
+    <ArrowLink href="/">Ver o site</ArrowLink>
+    <form method="post" action="/admin/logout/"><button>Sair</button></form>
+  </header>
+  {isTrial && <p class="trial">Versão de teste: quando o site fica parado, o servidor desliga e as mudanças se apagam.</p>}
+  <slot />
+</Document>
+
+<style>
+  header {
+    display: flex;
+    align-items: center;
+    gap: 14px 34px;
+    padding-right: 34px;
+    line-height: 1.4;
+  }
+
+  header > :global(.logo) {
+    width: 180px;
+    height: 104px;
+    border-right: 1px solid var(--line);
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
+    gap: 4px 30px;
+  }
+
+  nav a {
+    padding-block: 8px;
+  }
+
+  nav a:hover,
+  button:hover {
+    color: var(--yellow);
+  }
+
+  [aria-current] {
+    box-shadow: 0 2px var(--yellow);
+  }
+
+  b {
+    margin-left: 4px;
+    padding: 1px 7px;
+    background: var(--yellow);
+    color: var(--ink);
+    font-size: 0.8125rem;
+  }
+
+  button {
+    padding-block: 8px;
+  }
+
+  .trial {
+    padding: 10px 34px;
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  @media (max-width: 999px) {
+    header {
+      flex-wrap: wrap;
+      padding: 0 20px 14px 0;
+    }
+
+    header > :global(.logo) {
+      width: 130px;
+      margin-right: auto;
+      border: 0;
+    }
+
+    nav {
+      order: 1;
+      flex-basis: 100%;
+      gap: 0 22px;
+      padding-left: 20px;
+    }
+  }
+</style>

@@ -7,14 +7,15 @@ export default defineConfig({
   site: 'https://luciano-painting.onrender.com',
   trailingSlash: 'always',
   output: 'server',
-  adapter: node({ mode: 'standalone' }),
+  adapter: node({ mode: 'standalone', bodySizeLimit: 30 * 1024 * 1024 }),
   // Render receives https and hands every request over as http.
   security: { allowedDomains: [{ protocol: 'https' }] },
   // Browsers keep everything under /assets/ for a year.
   build: { assets: 'assets', concurrency: 4 },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/admin/') })],
   env: {
     schema: {
+      ADMIN_HASH: envField.string({ context: 'server', access: 'secret', optional: true }),
       DATA_DIR: envField.string({ context: 'server', access: 'secret', default: 'data' }),
     },
   },

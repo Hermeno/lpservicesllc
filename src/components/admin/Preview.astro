@@ -1,0 +1,87 @@
+---
+interface Props {
+  path: string
+}
+
+const { path } = Astro.props
+---
+
+<section class="preview" aria-label="Como o site fica">
+  <div class="bar">
+    {
+      Object.entries({ computer: 'Computador', phone: 'Celular' }).map(([screen, label]) => (
+        <label class="tab">
+          <input class="visually-hidden" type="radio" name="screen" value={screen} checked={screen === 'computer'} />
+          {label}
+        </label>
+      ))
+    }
+    <button type="button" data-close>Voltar</button>
+  </div>
+  <div class="stage">
+    <iframe data-path={path} title="Página do site"></iframe>
+  </div>
+</section>
+
+<style>
+  .preview {
+    display: grid;
+    grid-template: 60px 1fr / minmax(0, 1fr);
+    min-width: 0;
+    background: var(--paper);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding-inline: 34px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  button {
+    margin-left: auto;
+    padding-block: 8px;
+  }
+
+  .stage {
+    overflow: clip;
+    background: url('../../assets/plus-pattern.svg') 50% 0 / 21px;
+  }
+
+  iframe {
+    display: block;
+    width: min(390px, 100%);
+    height: 100%;
+    margin-inline: auto;
+    border: 0;
+    background: #fff;
+  }
+
+  @media (min-width: 1100px) {
+    button {
+      display: none;
+    }
+
+    /* A computer page 1440 pixels wide, drawn smaller so it fits. */
+    .preview:has([value='computer']:checked) iframe {
+      width: 1440px;
+      height: calc(100% / var(--scale, 1));
+      scale: var(--scale, 1);
+      transform-origin: 0 0;
+    }
+  }
+
+  @media (max-width: 1099px) {
+    .preview {
+      position: fixed;
+      z-index: 2;
+      inset: 0;
+    }
+
+    .preview:not([data-open]),
+    .tab {
+      display: none;
+    }
+  }
+</style>

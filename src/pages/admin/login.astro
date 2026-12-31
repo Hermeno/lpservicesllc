@@ -1,0 +1,86 @@
+---
+import { isPassword, signIn } from '../../admin/auth'
+import Button from '../../components/Button.astro'
+import Hero from '../../components/Hero.astro'
+import Logo from '../../components/Logo.astro'
+import { tooMany } from '../../data/limit'
+import Document from '../../layouts/Document.astro'
+
+const { photo } = Astro.locals.content.home.hero
+let error = ''
+
+if (Astro.request.method === 'POST') {
+  const password = String((await Astro.request.formData()).get('password'))
+  if (tooMany('login', 10, Astro)) {
+    error = 'Muitas tentativas. Espere 15 minutos e tente de novo.'
+  } else if (await isPassword(password)) {
+    signIn(Astro.cookies, Astro.url)
+    return Astro.redirect('/admin/', 303)
+  } else {
+    error = 'Senha errada.'
+  }
+}
+---
+
+<Document lang="pt-BR">
+  <Fragment slot="head">
+    <title>Entrar | Painel</title>
+    <meta name="robots" content="noindex" />
+  </Fragment>
+
+  <header class="container"><Logo /></header>
+  <main>
+    <Hero photo={photo} alt="" eyebrow="Painel" title="Cuide do seu site" tall>
+      <form method="post">
+        <label>
+          Senha
+          <input class="input" type="password" name="password" autocomplete="current-password" required autofocus />
+        </label>
+        <Button>Entrar</Button>
+        <p role="alert">{error}</p>
+      </form>
+    </Hero>
+  </main>
+</Document>
+
+<style>
+  main {
+    display: grid;
+    min-height: 100dvh;
+  }
+
+  .container {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+  }
+
+  .container > :global(.logo) {
+    width: 180px;
+    height: 113px;
+  }
+
+  form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 20px;
+    margin-top: 60px;
+  }
+
+  .input {
+    width: 300px;
+    height: 60px;
+    border-color: #fff;
+  }
+
+  .input:focus {
+    border-color: var(--yellow);
+    outline-color: var(--yellow);
+  }
+
+  p {
+    flex-basis: 100%;
+    font-weight: 700;
+  }
+</style>
