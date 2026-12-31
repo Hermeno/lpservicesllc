@@ -61,9 +61,9 @@ const { photo, alt, eyebrow, title, tall } = Astro.props
     translate: -50% -50%;
   }
 
-  /* On wide screens, crop the lawn and not the roof. */
+  /* Crop the lawn, not the roof, but keep the lowest spot in view on very wide screens. */
   .tall .photo {
-    top: 0;
+    top: min(0px, 100cqh - 49cqw);
     translate: -50%;
   }
 
