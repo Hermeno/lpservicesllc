@@ -1,0 +1,99 @@
+/* Dark blocks only set `color-scheme: dark`; every light-dark() token below follows. */
+:root {
+  --ink: #1a1a1a;
+  --yellow: #ffbd00;
+  --paper: #fcfcfc;
+  --text: light-dark(var(--ink), #fff);
+  --muted: light-dark(#666, #e0e0e0);
+  --line: light-dark(#e6e6e6, #3a3a3a);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  overflow-x: clip;
+  background: #fff;
+  color: var(--text);
+  font: 500 1rem / 1.6 var(--font-manrope);
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(1160px, 100% - 40px);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: clamp(80px, 6.6vw, 126px);
+}
+
+.paper {
+  background: var(--paper);
+}
+
+.text {
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.67;
+}
+
+.dark {
+  color-scheme: dark;
+  background: var(--ink);
+  color: var(--text);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
