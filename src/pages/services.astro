@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets'
+import banner from '../assets/photos/gray-paint-roller.jpg'
+import ArrowLink from '../components/ArrowLink.astro'
+import CallToAction from '../components/CallToAction.astro'
+import Hero from '../components/Hero.astro'
+import { services } from '../data/services'
+import Page from '../layouts/Page.astro'
+---
+
+<Page
+  title="Interior & Exterior Painting"
+  description="Interior and exterior painting, cabinets, trim and doors, decks and fences, drywall repair, and commercial work. See what each service includes."
+>
+  <Hero
+    photo={banner}
+    alt="Roller laying dark gray paint over a white wall"
+    eyebrow="Services"
+    title="Interior and exterior painting services"
+  />
+
+  <div class="section container">
+    {
+      services.map(({ slug, name, description, includes, photo, alt }) => (
+        <section id={slug} class="service">
+          <h2>{name}</h2>
+          <div>
+            <p class="text">{description}</p>
+            <ul class="text">
+              {includes.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <ArrowLink href={`/contact/?service=${slug}`}>Get a price</ArrowLink>
+          </div>
+          <Image src={photo} alt={alt} width={373} height={280} />
+        </section>
+      ))
+    }
+  </div>
+
+  <CallToAction />
+</Page>
+
+<style>
+  .service {
+    display: grid;
+    grid-template-columns: 260px 1fr 373px;
+    gap: 24px 40px;
+    padding-block: 50px;
+    border-top: 1px solid var(--line);
+  }
+
+  .service:first-child {
+    padding-top: 0;
+    border: 0;
+  }
+
+  h2 {
+    font-size: 1.625rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  ul {
+    margin-block: 20px 26px;
+  }
+
+  li {
+    position: relative;
+    padding-left: 20px;
+  }
+
+  li::before {
+    content: '';
+    position: absolute;
+    top: 9px;
+    left: 0;
+    width: 7px;
+    aspect-ratio: 1;
+    background: var(--yellow);
+  }
+
+  @media (max-width: 999px) {
+    .service {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
