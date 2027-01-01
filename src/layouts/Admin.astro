@@ -40,7 +40,7 @@ const menu = [
     <ArrowLink href="/">Ver o site</ArrowLink>
     <form method="post" action="/admin/logout/"><button>Sair</button></form>
   </header>
-  {isTrial && <p class="trial">Versão de teste: quando o site fica parado, o servidor desliga e as mudanças se apagam.</p>}
+  {isTrial && <p class="trial">Versão de teste: as mudanças aparecem só em “Ver o site” e se apagam depois de 15 minutos sem visitas.</p>}
   <slot />
 </Document>
 

@@ -1,4 +1,5 @@
 ---
+import { SERVER_URL } from 'astro:env/client'
 import House from '../assets/drawings/house.svg'
 import Email from '../assets/icons/email.svg'
 import Phone from '../assets/icons/phone.svg'
@@ -6,6 +7,7 @@ import { LIMITS } from '../data/requests'
 import { phoneLink } from '../data/site'
 import Button from './Button.astro'
 import Heading from './Heading.astro'
+import SendByEmail from './SendByEmail.astro'
 
 const { business, contact, services } = Astro.locals.content
 const { phone, email } = business.contacts
@@ -48,7 +50,7 @@ const fields = [
           What needs painting?
           <select class="input" name="service">
             {services.list.items.map(({ slug, name }) => (
-              <option selected={slug === searchParams.get('service')}>{name}</option>
+              <option selected={slug === searchParams.get('service')} data-slug={slug}>{name}</option>
             ))}
             <option>Something else</option>
           </select>
@@ -67,6 +69,7 @@ const fields = [
         <div class="wide">
           <Button>Send request</Button>
         </div>
+        {SERVER_URL && <SendByEmail {email} />}
       </form>
     )
   }

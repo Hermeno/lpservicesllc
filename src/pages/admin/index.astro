@@ -1,0 +1,61 @@
+---
+import { SERVER_URL } from 'astro:env/client'
+import Entrance from '../../layouts/Entrance.astro'
+
+if (!SERVER_URL) return Astro.redirect('/admin/home/')
+---
+
+<Entrance title="Abrindo" heading="Abrindo o painel">
+  <p role="status">O servidor desliga quando ninguém usa o painel. Leva até 1 minuto para ligar.</p>
+  <div class="line"></div>
+</Entrance>
+
+<script>
+  import { SERVER_URL } from 'astro:env/client'
+
+  const giveUp = Date.now() + 3 * 60 * 1000
+
+  /** A picture only loads from the server itself, never from the waiting page that Render puts in its place. */
+  function knock() {
+    const icon = new Image()
+    icon.onload = () => location.replace(`${SERVER_URL}/admin/home/`)
+    icon.onerror = () => {
+      if (Date.now() < giveUp) return setTimeout(knock, 2000)
+      document.querySelector('.line')!.remove()
+      document.querySelector('[role=status]')!.textContent = 'O painel não abriu. Espere um pouco e atualize a página.'
+    }
+    icon.src = `${SERVER_URL}/icon.png?${Date.now()}`
+  }
+
+  knock()
+</script>
+
+<style>
+  p {
+    max-width: 400px;
+    margin-block: 40px 30px;
+  }
+
+  .line {
+    max-width: 400px;
+    height: 4px;
+    background: rgb(255 255 255 / 0.3);
+  }
+
+  .line::before {
+    content: '';
+    display: block;
+    height: 100%;
+    background: var(--yellow);
+    animation: fill 60s cubic-bezier(0.2, 0.6, 0.4, 1) both;
+  }
+
+  @keyframes fill {
+    from {
+      width: 0;
+    }
+    to {
+      width: 96%;
+    }
+  }
+</style>

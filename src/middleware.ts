@@ -1,3 +1,4 @@
+import { SERVER_URL } from 'astro:env/client'
 import { defineMiddleware } from 'astro:middleware'
 import { signedInUser } from './admin/auth'
 import { content } from './data/content'
@@ -6,10 +7,12 @@ import { content } from './data/content'
 const VISITOR_LIMIT = 100 * 1024
 
 export const onRequest = defineMiddleware(async ({ cookies, isPrerendered, locals, redirect, request, routePattern }, next) => {
-  if (isPrerendered) return next()
+  // The server is built without the disk where the data is, and robots.txt and the photos do not need it.
+  if (isPrerendered && !SERVER_URL) return next()
 
   // A preview arrives here twice, the second time with the texts the owner is still writing.
   locals.content ??= content()
+  if (isPrerendered) return next()
 
   const isPanel = routePattern.startsWith('/admin')
   if (isPanel) locals.user = signedInUser(cookies)

@@ -1,0 +1,45 @@
+---
+import Hero from '../components/Hero.astro'
+import Logo from '../components/Logo.astro'
+import Document from './Document.astro'
+
+interface Props {
+  title: string
+  heading: string
+}
+
+const { title, heading } = Astro.props
+const { photo } = Astro.locals.content.home.hero
+---
+
+<Document lang="pt-BR">
+  <Fragment slot="head">
+    <title>{title} | Painel</title>
+    <meta name="robots" content="noindex" />
+  </Fragment>
+
+  <header class="container"><Logo /></header>
+  <main>
+    <Hero photo={photo} alt="" eyebrow="Painel" title={heading} tall>
+      <slot />
+    </Hero>
+  </main>
+</Document>
+
+<style>
+  main {
+    display: grid;
+    min-height: 100dvh;
+  }
+
+  .container {
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+  }
+
+  .container > :global(.logo) {
+    width: 180px;
+    height: 113px;
+  }
+</style>

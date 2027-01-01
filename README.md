@@ -42,16 +42,22 @@ Cada pessoa entra com o seu usuário e troca a própria senha no painel. Quem en
 
 ## Publicação
 
-Fica na Render como servidor: `npm ci && npm run build` para montar, `npm start` para abrir. Depois de cada push é preciso usar o *Manual Deploy*, porque o deploy automático não dispara.
+Fica na Render, em dois serviços feitos do mesmo código:
 
-| Variável | Para quê |
+| Serviço | O que é |
 | --- | --- |
-| `ADMIN_USERS` | Quem entra no painel. Sem ela ninguém entra. |
-| `DATA_DIR` | Pasta do disco onde fica o `site.db`, por exemplo `/var/data`. |
+| `luciano-painting` | O site dos visitantes, em arquivos prontos: https://luciano-painting.onrender.com. Abre sempre na hora. O formulário abre o e-mail do visitante. |
+| `luciano-painting-services` | O servidor do painel, no plano grátis. Desliga depois de 15 minutos sem visitas e leva até 1 minuto para ligar. Entra-se por https://luciano-painting.onrender.com/admin/, que o acorda. |
 
-**Sem disco, o que o dono mudar se perde.** No plano grátis o servidor desliga quando fica parado e volta com os textos do Git; o painel avisa enquanto for assim.
+Os dois usam `npm ci && npm run build`, e o servidor abre com `npm start`. Depois de cada push é preciso usar o *Manual Deploy* em cada um, porque o deploy automático não dispara.
 
-O site estático `luciano-painting`, também na Render, é a versão anterior ao painel. Não publique de novo nele: o site agora precisa do servidor.
+| Variável | Onde | Para quê |
+| --- | --- | --- |
+| `SERVER_URL` | `luciano-painting` | Endereço do servidor. Com ela, o build monta só os arquivos dos visitantes. |
+| `ADMIN_USERS` | servidor | Quem entra no painel. Sem ela ninguém entra. |
+| `DATA_DIR` | servidor | Pasta do disco onde fica o `site.db`, por exemplo `/var/data`. |
+
+**No plano grátis o painel é só para experimentar.** O que o dono mudar não chega ao site dos visitantes e se perde quando o servidor desliga; o painel avisa enquanto for assim. Com o plano pago e um disco, o servidor fica sempre ligado e serve o site inteiro, e o serviço de arquivos prontos deixa de ser preciso.
 
 ## Ainda provisório
 

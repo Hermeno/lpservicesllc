@@ -1,0 +1,33 @@
+---
+interface Props {
+  email: string
+}
+---
+
+<p class="text" role="status" data-email={Astro.props.email} hidden>
+  Your email app should open with the request ready to send. If it doesn't, please call us.
+</p>
+
+<script>
+  // The plain files have no server to receive the form, so it opens in the visitor's email app.
+  const form = document.querySelector<HTMLFormElement>('#estimate form')!
+  const status = form.querySelector<HTMLElement>('[role=status]')!
+  const service = new URLSearchParams(location.search).get('service') ?? ''
+
+  form.querySelector(`[data-slug="${CSS.escape(service)}"]`)?.setAttribute('selected', '')
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const { website, ...request } = Object.fromEntries(new FormData(form))
+    const lines = Object.entries(request).map(([field, value]) => `${field.toUpperCase()}: ${value}`)
+    const body = lines.join('\n').replaceAll('\n', '\r\n')
+    location.href = `mailto:${status.dataset.email}?subject=Estimate%20request&body=${encodeURIComponent(body)}`
+    status.hidden = false
+  })
+</script>
+
+<style>
+  p {
+    grid-column: 1 / -1;
+  }
+</style>
