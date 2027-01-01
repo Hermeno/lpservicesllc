@@ -2,11 +2,15 @@
 interface Props {
   email: string
 }
+
+const { email } = Astro.props
+if (!email) throw new Error('Without an email in business.json, the plain files have nowhere to send the form.')
 ---
 
-<p class="text" role="status" data-email={Astro.props.email} hidden>
+<p class="text" role="status" data-email={email} hidden>
   Your email app should open with the request ready to send. If it doesn't, please call us.
 </p>
+<noscript><p class="text">This form needs JavaScript. Please call or email us instead.</p></noscript>
 
 <script>
   // The plain files have no server to receive the form, so it opens in the visitor's email app.
